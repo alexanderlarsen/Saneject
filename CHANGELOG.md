@@ -1,5 +1,11 @@
 ﻿# Changelog
 
+## Version 1.2.6
+
+### Fixes
+
+- Runtime proxies now log an error when `FromGlobalScope()` fails to resolve a dependency. The message identifies the missing dependency and explains how to check the `BindGlobal<T>()` binding and scope initialization order.
+
 ## Version 1.2.5
 
 ### Fixes
