@@ -5,7 +5,6 @@ using UnityEditor;
 using Component = UnityEngine.Component;
 
 // ReSharper disable InconsistentNaming
-// @formatter:off
 
 namespace Plugins.Saneject.Editor.Menus.ComponentMenuItems
 {

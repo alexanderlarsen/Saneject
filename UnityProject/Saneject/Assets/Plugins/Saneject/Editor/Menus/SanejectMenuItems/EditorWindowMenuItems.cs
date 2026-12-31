@@ -5,12 +5,11 @@ using UnityEditor;
 using UnityEngine;
 
 // ReSharper disable InconsistentNaming
-// @formatter:off
 
 namespace Plugins.Saneject.Editor.Menus.SanejectMenuItems
 {
     [EditorBrowsable(EditorBrowsableState.Never)]
-    public class EditorWindowMenuItems
+    public static class EditorWindowMenuItems
     {
         #region Menu item methods
 

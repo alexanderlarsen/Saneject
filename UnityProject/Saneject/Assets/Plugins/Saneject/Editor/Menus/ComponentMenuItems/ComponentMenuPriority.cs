@@ -1,7 +1,5 @@
 ﻿using System.ComponentModel;
 
-// @formatter:off
-
 namespace Plugins.Saneject.Editor.Menus.ComponentMenuItems
 {
     [EditorBrowsable(EditorBrowsableState.Never)]

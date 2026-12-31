@@ -1,0 +1,9 @@
+# Inspector tests depend on member declaration order.
+[/InspectorFixtureTargets.cs]
+resharper_substitution_for_cleanup_profile = * => skip
+
+[/InjectionTargets/NestedRootTarget.cs]
+resharper_substitution_for_cleanup_profile = * => skip
+
+[/InjectionTargets/NestedChildTarget.cs]
+resharper_substitution_for_cleanup_profile = * => skip
