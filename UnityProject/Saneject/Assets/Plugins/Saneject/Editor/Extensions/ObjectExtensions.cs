@@ -11,18 +11,18 @@ namespace Plugins.Saneject.Editor.Extensions
         {
             yield return obj;
         }
-        
+
         public static T[] AsArray<T>(this T obj)
         {
             return new[] { obj };
         }
-        
+
         public static long GetInstanceIDCompat(this Object obj)
         {
 #if UNITY_6000_4_OR_NEWER
             return (long)EntityId.ToULong(obj.GetEntityId());
 #else
-            return (int)obj.GetInstanceID();
+            return obj.GetInstanceID();
 #endif
         }
 

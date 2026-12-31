@@ -22,10 +22,13 @@ namespace Tests.Saneject.Editor.Binding.Filtering.ComponentFiltering
             // Bind
             scope.BindComponent<IDependency>()
                 .FromAnywhere()
-                .WhereTransform(transform =>
-                    transform.parent &&
-                    transform.parent.name == "Child 2" &&
-                    transform.name == "Child 2");
+                .WhereTransform
+                (
+                    transform =>
+                        transform.parent &&
+                        transform.parent.name == "Child 2" &&
+                        transform.name == "Child 2"
+                );
 
             // Inject
             InjectionRunner.Run(scene.Roots, ContextWalkFilter.SceneObjects);
@@ -56,9 +59,12 @@ namespace Tests.Saneject.Editor.Binding.Filtering.ComponentFiltering
             // Bind
             scope.BindComponents<ComponentDependency>()
                 .FromAnywhere()
-                .WhereTransform(transform =>
-                    transform.parent &&
-                    transform.parent.name == "Root 1");
+                .WhereTransform
+                (
+                    transform =>
+                        transform.parent &&
+                        transform.parent.name == "Root 1"
+                );
 
             // Inject
             InjectionRunner.Run(scene.Roots, ContextWalkFilter.SceneObjects);

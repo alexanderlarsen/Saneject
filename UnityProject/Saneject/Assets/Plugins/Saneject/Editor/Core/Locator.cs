@@ -9,7 +9,6 @@ using Plugins.Saneject.Editor.Data.Injection;
 using Plugins.Saneject.Editor.Extensions;
 using Plugins.Saneject.Runtime.Bindings.Asset;
 using Plugins.Saneject.Runtime.Bindings.Component;
-using Plugins.Saneject.Runtime.Proxy;
 using Plugins.Saneject.Runtime.Settings;
 using UnityEditor;
 using UnityEngine;
@@ -50,23 +49,6 @@ namespace Plugins.Saneject.Editor.Core
             ComponentBindingNode bindingNode,
             TransformNode injectionTargetNode)
         {
-            if (bindingNode.RuntimeProxyConfig != null)
-            {
-                Object proxyAsset = ProxyAssetResolver.Resolve
-                (
-                    bindingNode.ConcreteType,
-                    bindingNode.RuntimeProxyConfig,
-                    context
-                );
-
-                if (!EditorUtility.IsPersistent(proxyAsset))
-                    return Enumerable.Empty<Object>();
-
-                return proxyAsset != null
-                    ? new[] { proxyAsset }
-                    : Enumerable.Empty<Object>();
-            }
-
             if (bindingNode.SearchOrigin == SearchOrigin.Instance)
                 return bindingNode.ResolveFromInstances.OfType<Component>();
 
@@ -255,14 +237,11 @@ namespace Plugins.Saneject.Editor.Core
                 BindingNode bindingNode,
                 Object candidate)
             {
-                // Persistent assets resolved through asset bindings bypass context checks because they are treated as contextless injected assets. Runtime proxies do too, even though they come from component bindings.
+                // Persistent assets resolved through asset bindings have no scene or prefab context.
                 if (!EditorUtility.IsPersistent(candidate))
                     return false;
 
-                if (bindingNode is AssetBindingNode)
-                    return true;
-
-                return bindingNode is ComponentBindingNode && candidate is RuntimeProxyBase;
+                return bindingNode is AssetBindingNode;
             }
         }
 

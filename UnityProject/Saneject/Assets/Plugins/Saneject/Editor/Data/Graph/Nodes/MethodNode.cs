@@ -15,7 +15,14 @@ namespace Plugins.Saneject.Editor.Data.Graph.Nodes
             ComponentNode componentNode,
             string pathFromComponent,
             InjectAttribute injectAttribute)
-            : base(owner, methodInfo, componentNode, pathFromComponent, injectAttribute)
+            : base
+            (
+                owner,
+                methodInfo,
+                componentNode,
+                pathFromComponent,
+                injectAttribute
+            )
         {
             MethodInfo = methodInfo;
             MethodName = methodInfo.Name;

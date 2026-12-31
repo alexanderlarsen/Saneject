@@ -12,7 +12,6 @@ using Plugins.Saneject.Editor.Extensions;
 using Plugins.Saneject.Editor.Utilities;
 using Plugins.Saneject.Runtime.Settings;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace Plugins.Saneject.Editor.Core
 {
@@ -33,7 +32,6 @@ namespace Plugins.Saneject.Editor.Core
         {
             LogErrors(results);
             LogUnusedBindings(results);
-            LogCreatedProxyAssets(results);
         }
 
         public static void LogSummary(
@@ -54,16 +52,62 @@ namespace Plugins.Saneject.Editor.Core
             StringBuilder sb = new();
 
             sb.Append($"Saneject: {prefix} | ")
-                .AppendQuantity(summary.ScopesProcessedCount, "scope processed", "scopes processed", " | ")
-                .AppendQuantity(summary.GlobalRegistrationCount, "global registered", "globals registered", " | ")
-                .AppendQuantity(summary.ProxySwapTargetsCount, "proxy swap target registered", "proxy swap targets registered", " | ")
-                .AppendQuantity(summary.InjectedFieldCount, "field injected", "fields injected", " | ")
-                .AppendQuantity(summary.InjectedPropertyCount, "property injected", "properties injected", " | ")
-                .AppendQuantity(summary.InjectedMethodCount, "method injected", "methods injected", " | ")
-                .AppendQuantity(summary.MissingDependencyCount, "missing dependency", "missing dependencies", " | ")
-                .AppendQuantity(summary.MissingBindingCount, "missing binding", "missing bindings", " | ")
-                .AppendQuantity(summary.InvalidBindingCount, "invalid binding", "invalid bindings", " | ")
-                .AppendQuantity(summary.UnusedBindingCount, "unused binding", "unused bindings", " | ")
+                .AppendQuantity
+                (
+                    summary.ScopesProcessedCount,
+                    "scope processed",
+                    "scopes processed",
+                    " | "
+                )
+                .AppendQuantity
+                (
+                    summary.InjectedFieldCount,
+                    "field injected",
+                    "fields injected",
+                    " | "
+                )
+                .AppendQuantity
+                (
+                    summary.InjectedPropertyCount,
+                    "property injected",
+                    "properties injected",
+                    " | "
+                )
+                .AppendQuantity
+                (
+                    summary.InjectedMethodCount,
+                    "method injected",
+                    "methods injected",
+                    " | "
+                )
+                .AppendQuantity
+                (
+                    summary.MissingDependencyCount,
+                    "missing dependency",
+                    "missing dependencies",
+                    " | "
+                )
+                .AppendQuantity
+                (
+                    summary.MissingBindingCount,
+                    "missing binding",
+                    "missing bindings",
+                    " | "
+                )
+                .AppendQuantity
+                (
+                    summary.InvalidBindingCount,
+                    "invalid binding",
+                    "invalid bindings",
+                    " | "
+                )
+                .AppendQuantity
+                (
+                    summary.UnusedBindingCount,
+                    "unused binding",
+                    "unused bindings",
+                    " | "
+                )
                 .Append("Completed in ")
                 .Append(elapsedMilliseconds)
                 .Append(" ms");
@@ -72,7 +116,13 @@ namespace Plugins.Saneject.Editor.Core
                 sb.Append("\n⚠️ ")
                     .Append(summary.SuppressedErrorCount)
                     .Append(" missing binding/dependency ")
-                    .AppendQuantity(summary.SuppressedErrorCount, "error was", "errors were", addCount: false)
+                    .AppendQuantity
+                    (
+                        summary.SuppressedErrorCount,
+                        "error was",
+                        "errors were",
+                        addCount: false
+                    )
                     .Append(" suppressed due to [Inject(suppressMissingErrors: true)]. Remove the flag to view detailed logs.");
 
             switch (summary.GetLogSeverity())
@@ -180,22 +230,6 @@ namespace Plugins.Saneject.Editor.Core
                         break;
                     }
 
-                    case MissingGlobalDependencyError missingGlobalDependencyError:
-                    {
-                        errorStringBuilder.Append("Could not locate global object. ");
-                        errorStringBuilder.Append(missingGlobalDependencyError.BindingSignature);
-
-                        if (missingGlobalDependencyError.RejectedTypes is { Count: > 0 })
-                        {
-                            string typeList = string.Join(", ", missingGlobalDependencyError.RejectedTypes.Select(t => t.Name));
-                            errorStringBuilder.AppendLine();
-                            errorStringBuilder.AppendLine($"Candidates rejected due to scene/prefab or prefab/prefab context mismatch: {typeList}.");
-                            errorStringBuilder.AppendLine("Use RuntimeProxy for cross-context references or disable Context Isolation in Settings.");
-                        }
-
-                        break;
-                    }
-
                     case MissingDependencyError missingDependencyError:
                     {
                         errorStringBuilder.Append($"Could not locate {(missingDependencyError.IsCollection ? "dependencies" : "dependency")}. ");
@@ -208,7 +242,7 @@ namespace Plugins.Saneject.Editor.Core
                             string typeList = string.Join(", ", missingDependencyError.RejectedTypes.Select(t => t.Name));
                             errorStringBuilder.AppendLine();
                             errorStringBuilder.AppendLine($"Candidates rejected due to scene/prefab or prefab/prefab context mismatch: {typeList}.");
-                            errorStringBuilder.AppendLine("Use RuntimeProxy for cross-context references or disable Context Isolation in Settings.");
+                            errorStringBuilder.AppendLine("Disable Context Isolation in Settings.");
                         }
 
                         break;
@@ -246,10 +280,9 @@ namespace Plugins.Saneject.Editor.Core
                 {
                     InvalidBindingError => 0,
                     MissingBindingError => 1,
-                    MissingGlobalDependencyError => 2,
-                    MissingDependencyError => 3,
-                    FilterCandidatesError => 4,
-                    InjectMethodInvocationError => 5,
+                    MissingDependencyError => 2,
+                    FilterCandidatesError => 3,
+                    InjectMethodInvocationError => 4,
                     _ => int.MaxValue
                 };
             }
@@ -262,12 +295,6 @@ namespace Plugins.Saneject.Editor.Core
 
             foreach (BindingNode binding in results.UnusedBindingNodes)
                 Debug.LogWarning($"Saneject: Unused binding {SignatureUtility.GetBindingSignature(binding)}. If you don't plan to use this binding, you can safely remove it.", binding.ScopeNode.TransformNode.Transform);
-        }
-
-        private static void LogCreatedProxyAssets(InjectionResults results)
-        {
-            foreach ((string path, Object instance) asset in results.CreatedProxyAssets)
-                Debug.Log($"Saneject: Created proxy asset at '{asset.path}'.", asset.instance);
         }
 
         public readonly struct BatchInjectionScope : IDisposable

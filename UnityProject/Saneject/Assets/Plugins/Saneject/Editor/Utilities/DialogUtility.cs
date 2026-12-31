@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
+﻿using System.ComponentModel;
 using System.Text;
 using Plugins.Saneject.Editor.Data.Context;
 using Plugins.Saneject.Runtime.Settings;
@@ -184,78 +182,6 @@ namespace Plugins.Saneject.Editor.Utilities
                         : "Saneject: Batch Inject Selected Assets (All Contexts)",
                     message: sb.ToString(),
                     ok: "Inject",
-                    cancel: "Cancel"
-                );
-            }
-        }
-
-        public static class ProxyGeneration
-        {
-            public static void Display_ProxyCreate(int proxyCount)
-            {
-                EditorUtility.DisplayDialog
-                (
-                    title: "Saneject: Runtime Proxy Generation",
-                    message: $"One or more FromRuntimeProxy() bindings {(proxyCount == 1 ? $"needs {proxyCount} runtime proxy script" : $"need {proxyCount} runtime proxy scripts")}.\n\n" +
-                             $"{(proxyCount == 1 ? "It" : "They")} will be generated during this domain reload and saved to:\n\n" +
-                             $"{ProjectSettings.ProxyAssetGenerationFolder}\n\n" +
-                             "You can disable automatic proxy generation in the Saneject settings and run it manually from the Saneject menu instead.",
-                    ok: "Got it"
-                );
-            }
-
-            public static void Display_ProxyAlreadyExist()
-            {
-                EditorUtility.DisplayDialog
-                (
-                    title: "Saneject: Runtime Proxy Generation",
-                    message: "All runtime proxy scripts needed for your FromRuntimeProxy() bindings already exist.",
-                    ok: "Got it"
-                );
-            }
-        }
-
-        public static class ProxyCleaner
-        {
-            public static void Display_NoUnusedProxies()
-            {
-                EditorUtility.DisplayDialog
-                (
-                    title: "Saneject: Delete Unused Runtime Proxies",
-                    message: "Your project is already clean. No unused runtime proxy assets or scripts were found.",
-                    ok: "Got it"
-                );
-            }
-
-            public static bool Confirm_DeleteAssets(
-                int assetCount,
-                IEnumerable<string> unusedTypeNames)
-            {
-                unusedTypeNames = unusedTypeNames.ToHashSet();
-
-                return EditorUtility.DisplayDialog
-                (
-                    title: "Saneject: Delete Unused Runtime Proxies",
-                    message: $"Found {assetCount} unused runtime proxy {(assetCount == 1 ? "asset" : "assets")} for {(unusedTypeNames.Count() == 1 ? "type" : "types")}:\n\n" +
-                             $"{string.Join(", ", unusedTypeNames)}\n\n" +
-                             $"Do you want to delete {(assetCount == 1 ? "it" : "them")}?",
-                    ok: "Delete",
-                    cancel: "Cancel"
-                );
-            }
-
-            public static bool Confirm_DeleteScripts(IEnumerable<string> unusedTypeNames)
-            {
-                unusedTypeNames = unusedTypeNames.ToHashSet();
-                int count = unusedTypeNames.Count();
-
-                return EditorUtility.DisplayDialog
-                (
-                    title: "Saneject: Delete Unused Runtime Proxies",
-                    message: $"Found {count} unused runtime proxy {(count == 1 ? "script" : "scripts")}:\n\n" +
-                             $"{string.Join(", ", unusedTypeNames)}\n\n" +
-                             $"Do you want to delete {(count == 1 ? "it" : "them")}?",
-                    ok: "Delete",
                     cancel: "Cancel"
                 );
             }

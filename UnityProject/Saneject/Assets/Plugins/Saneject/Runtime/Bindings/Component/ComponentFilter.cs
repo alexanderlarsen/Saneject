@@ -10,7 +10,7 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
     public class ComponentFilter : DependencyFilter
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComponentFilter"/> class.
+        /// Initializes a new instance of the <see cref="ComponentFilter" /> class.
         /// </summary>
         /// <param name="filterType">The type of the filter.</param>
         /// <param name="filter">The predicate used to filter the component.</param>

@@ -8,10 +8,6 @@ namespace Tests.Saneject.Fixtures.Scripts
 {
     public class TestScope : Scope
     {
-        protected override void DeclareBindings()
-        {
-        }
-
         public new ComponentBindingBuilder<T> BindComponent<T>() where T : class
         {
             return base.BindComponent<T>();
@@ -84,9 +80,8 @@ namespace Tests.Saneject.Fixtures.Scripts
             return base.BindMultipleAssets<TInterface, TConcrete>();
         }
 
-        public new GlobalComponentBindingBuilder<TConcrete> BindGlobal<TConcrete>() where TConcrete : Component
+        protected override void DeclareBindings()
         {
-            return base.BindGlobal<TConcrete>();
         }
     }
 }

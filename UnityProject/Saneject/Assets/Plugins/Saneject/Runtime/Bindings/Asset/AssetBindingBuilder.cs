@@ -158,7 +158,7 @@ namespace Plugins.Saneject.Runtime.Bindings.Asset
             binding.LocatorStrategySpecified = true;
             return new AssetFilterBuilder<TAsset>(binding);
         }
-        
+
         /// <summary>
         /// Provides a specific <see cref="UnityEngine.Object" /> IEnumerable of instances.
         /// </summary>

@@ -52,8 +52,6 @@ namespace Plugins.Saneject.Editor.Inspectors
             {
                 DrawHelpBox();
                 DrawContext();
-                DrawGlobalComponents();
-                DrawProxySwapTargets();
                 DrawScopeHierarchy();
             }
 
@@ -66,7 +64,7 @@ namespace Plugins.Saneject.Editor.Inspectors
             (
                 "A Scope declares bindings for part of the hierarchy. During injection, Saneject resolves each injection site from the nearest Scope at the same transform or above, then falls back to parent Scopes when needed.\n\n" +
                 "A context is a serialization boundary for GameObject hierarchies: scene object, prefab instance, or prefab asset. Context filtering decides which transforms enter a run. Context isolation decides whether resolution may cross scene-object and prefab-instance boundaries inside that run.\n\n" +
-                "With context isolation enabled, only same-context Scopes and candidates are used. With it disabled, scene objects and prefab instances in the active hierarchy can resolve across those boundaries. If a dependency must cross a boundary Unity cannot serialize directly, bind it through a runtime proxy."
+                "With context isolation enabled, only same-context Scopes and candidates are used. With it disabled, scene objects and prefab instances in the active hierarchy can resolve across those boundaries."
             );
         }
 
@@ -77,68 +75,6 @@ namespace Plugins.Saneject.Editor.Inspectors
                 "Context",
                 contextIdentity.ToString()
             );
-        }
-
-        private void DrawGlobalComponents()
-        {
-            SerializedProperty property = serializedObject.FindProperty("globalComponents");
-
-            bool isFoldedOut = EditorLayoutUtility.PersistentFoldout
-            (
-                text: $"Global Components ({property.arraySize})",
-                tooltip: "Serialized components this scope will register in GlobalScope during Scope.Awake(). Runtime proxies using FromGlobalScope() can resolve them there, and runtime code can also query GlobalScope directly.",
-                defaultFoldoutState: true,
-                prefsKey: "Saneject.ScopeInspector.Foldouts.GlobalComponents"
-            );
-
-            if (!isFoldedOut)
-                return;
-
-            if (property.arraySize == 0)
-            {
-                EditorGUILayout.LabelField("No global components declared in this scope.");
-                return;
-            }
-
-            using (new EditorGUI.DisabledScope(true))
-            {
-                for (int i = 0; i < property.arraySize; i++)
-                {
-                    SerializedProperty element = property.GetArrayElementAtIndex(i);
-                    EditorGUILayout.PropertyField(element);
-                }
-            }
-        }
-
-        private void DrawProxySwapTargets()
-        {
-            SerializedProperty property = serializedObject.FindProperty("proxySwapTargets");
-
-            bool isFoldedOut = EditorLayoutUtility.PersistentFoldout
-            (
-                text: $"Runtime Proxy Swap Targets ({property.arraySize})",
-                tooltip: "Components in this scope whose single-value serialized interface members currently hold runtime proxy placeholders. During scope startup, Saneject asks them to swap those proxies for resolved runtime instances before normal Awake() methods run.",
-                defaultFoldoutState: true,
-                prefsKey: "Saneject.ScopeInspector.Foldouts.RuntimeProxySwapTargets"
-            );
-
-            if (!isFoldedOut)
-                return;
-
-            if (property.arraySize == 0)
-            {
-                EditorGUILayout.LabelField("No proxy swap targets declared in this scope.");
-                return;
-            }
-
-            using (new EditorGUI.DisabledScope(true))
-            {
-                for (int i = 0; i < property.arraySize; i++)
-                {
-                    SerializedProperty element = property.GetArrayElementAtIndex(i);
-                    EditorGUILayout.PropertyField(element);
-                }
-            }
         }
 
         private void DrawScopeHierarchy()

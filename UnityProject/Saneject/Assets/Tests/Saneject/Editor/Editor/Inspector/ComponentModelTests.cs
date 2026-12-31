@@ -30,15 +30,19 @@ namespace Tests.Saneject.Editor.Editor.Inspector
                 Assert.That(componentModel.Target, Is.EqualTo(target));
                 Assert.That(componentModel.SerializedObject, Is.EqualTo(serializedObject));
 
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Base Public",
-                    "Base Serialized",
-                    "Base Interface (IDependency)",
-                    "Read Only Dependency",
-                    "Derived Public",
-                    "Injected Dependency"
-                }, componentModel.Properties.Select(x => x.DisplayName).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Base Public",
+                        "Base Serialized",
+                        "Base Interface (IDependency)",
+                        "Read Only Dependency",
+                        "Derived Public",
+                        "Injected Dependency"
+                    },
+                    componentModel.Properties.Select(x => x.DisplayName).ToArray()
+                );
             }
             finally
             {
@@ -64,13 +68,17 @@ namespace Tests.Saneject.Editor.Editor.Inspector
                 Assert.That(componentModel.Target, Is.EqualTo(target));
                 Assert.That(componentModel.SerializedObject, Is.EqualTo(serializedObject));
 
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Field Dependency",
-                    "Property Dependencies",
-                    "Nested",
-                    "Null Nested"
-                }, componentModel.Properties.Select(x => x.DisplayName).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Field Dependency",
+                        "Property Dependencies",
+                        "Nested",
+                        "Null Nested"
+                    },
+                    componentModel.Properties.Select(x => x.DisplayName).ToArray()
+                );
 
                 Assert.That(componentModel.Properties[0].SerializedProperty, Is.Not.Null);
                 Assert.That(componentModel.Properties[1].SerializedProperty, Is.Not.Null);

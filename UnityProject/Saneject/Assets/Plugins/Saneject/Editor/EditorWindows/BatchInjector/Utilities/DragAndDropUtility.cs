@@ -26,13 +26,22 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Utilities
             if (evt.type != EventType.DragUpdated && evt.type != EventType.DragPerform)
                 return;
 
-            Rect windowRect = new(0, 0, dropArea.width, dropArea.height);
+            Rect windowRect = new
+            (
+                0,
+                0,
+                dropArea.width,
+                dropArea.height
+            );
 
             if (!windowRect.Contains(evt.mousePosition))
                 return;
 
             bool hasSceneOrPrefab = DragAndDrop.objectReferences.Any(o => o is SceneAsset or GameObject);
-            DragAndDrop.visualMode = hasSceneOrPrefab ? DragAndDropVisualMode.Copy : DragAndDropVisualMode.Rejected;
+
+            DragAndDrop.visualMode = hasSceneOrPrefab
+                ? DragAndDropVisualMode.Copy
+                : DragAndDropVisualMode.Rejected;
 
             List<int> prefabObjectIndices = new();
             List<int> sceneObjectIndices = new();
@@ -46,7 +55,10 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Utilities
                 AddObjectsToList(batchInjectorData, ref isScene, ref isPrefab);
                 SortObjects(batchInjectorData, isScene, isPrefab);
                 FindObjectIndices(batchInjectorData, sceneObjectIndices, prefabObjectIndices);
-                batchInjectorData.WindowTab = isScene ? WindowTab.Scenes : WindowTab.Prefabs;
+
+                batchInjectorData.WindowTab = isScene
+                    ? WindowTab.Scenes
+                    : WindowTab.Prefabs;
 
                 SelectListItems
                 (

@@ -6,7 +6,6 @@ using Plugins.Saneject.Editor.Data.Errors;
 using Plugins.Saneject.Editor.Data.Graph.Nodes;
 using Plugins.Saneject.Editor.Data.Injection;
 using UnityEditor;
-using Component = UnityEngine.Component;
 
 namespace Plugins.Saneject.Editor.Core
 {
@@ -17,32 +16,9 @@ namespace Plugins.Saneject.Editor.Core
             InjectionContext context,
             InjectionProgressTracker progressTracker)
         {
-            InjectScopeGlobals(context, progressTracker);
             InjectFields(context, progressTracker);
             InjectMethods(context, progressTracker);
             SetComponentsDirty(context);
-        }
-
-        private static void InjectScopeGlobals(
-            InjectionContext context,
-            InjectionProgressTracker progressTracker)
-        {
-            progressTracker.BeginSegment(stepCount: context.ActiveScopeNodes.Count);
-
-            foreach (ScopeNode scopeNode in context.ActiveScopeNodes)
-            {
-                progressTracker.UpdateInfoText($"Injecting global dependency: {scopeNode.ScopeType.Name}");
-
-                IEnumerable<Component> globalObjects = context
-                    .ScopeNodeGlobalResolutionMap
-                    .TryGetValue(scopeNode, out IReadOnlyList<object> objects)
-                    ? objects.Cast<Component>()
-                    : Enumerable.Empty<Component>();
-
-                scopeNode.Scope.UpdateGlobalComponents(globalObjects);
-                EditorUtility.SetDirty(scopeNode.Scope);
-                progressTracker.NextStep();
-            }
         }
 
         private static void InjectFields(

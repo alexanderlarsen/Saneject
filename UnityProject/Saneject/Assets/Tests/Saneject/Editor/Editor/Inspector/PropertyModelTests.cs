@@ -23,6 +23,7 @@ namespace Tests.Saneject.Editor.Editor.Inspector
             {
                 SingleInterfacePropertyTarget target = root.AddComponent<SingleInterfacePropertyTarget>();
                 SerializedObject serializedObject = new(target);
+
                 FieldInfo field = typeof(SingleInterfacePropertyTarget)
                     .GetFieldInfosForInspector()
                     .Single();
@@ -109,12 +110,16 @@ namespace Tests.Saneject.Editor.Editor.Inspector
                 Assert.That(propertyModel.HasInjectAttribute, Is.False);
                 Assert.That(propertyModel.IsCollection, Is.False);
 
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Nested Field Dependency",
-                    "Nested Property Dependency",
-                    "Deep Nested"
-                }, propertyModel.Children.Select(x => x.DisplayName).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Nested Field Dependency",
+                        "Nested Property Dependency",
+                        "Deep Nested"
+                    },
+                    propertyModel.Children.Select(x => x.DisplayName).ToArray()
+                );
 
                 Assert.That(propertyModel.Children[0].IsReadOnly, Is.True);
                 Assert.That(propertyModel.Children[0].ExpectedType, Is.EqualTo(typeof(AssetDependency)));
@@ -123,10 +128,14 @@ namespace Tests.Saneject.Editor.Editor.Inspector
                 Assert.That(propertyModel.Children[2].IsReadOnly, Is.False);
                 Assert.That(propertyModel.Children[2].ExpectedType, Is.EqualTo(typeof(NestedDeepTarget)));
 
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Deep Field Dependency"
-                }, propertyModel.Children[2].Children.Select(x => x.DisplayName).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Deep Field Dependency"
+                    },
+                    propertyModel.Children[2].Children.Select(x => x.DisplayName).ToArray()
+                );
             }
             finally
             {

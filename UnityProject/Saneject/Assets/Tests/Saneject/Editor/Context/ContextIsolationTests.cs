@@ -43,18 +43,26 @@ namespace Tests.Saneject.Editor.Context
                 ProjectSettings.UseContextIsolation = originalUseContextIsolation;
             }
         }
-        
+
         [Test]
         public void Scene_OtherScene_DoesNotInject_WHEN_ContextIsolationIsTrue()
         {
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up scenes
             TestScene sceneA = TestScene.Create(roots: 1, width: 1, depth: 2);
             sceneA.SaveToDisk();
-            TestScene sceneB = TestScene.Create(roots: 1, width: 1, depth: 2, newSceneMode: NewSceneMode.Additive);
+
+            TestScene sceneB = TestScene.Create
+            (
+                roots: 1,
+                width: 1,
+                depth: 2,
+                newSceneMode: NewSceneMode.Additive
+            );
+
             sceneB.SaveToDisk();
             TestScope scope = sceneA.Add<TestScope>("Root 1");
             SingleConcreteComponentTarget target = sceneA.Add<SingleConcreteComponentTarget>("Root 1/Child 1");
@@ -90,7 +98,7 @@ namespace Tests.Saneject.Editor.Context
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up scene
             TestScene scene = TestScene.Create(roots: 1, width: 1, depth: 2);
             TestScope scope = scene.Add<TestScope>("Root 1");
@@ -128,9 +136,9 @@ namespace Tests.Saneject.Editor.Context
         public void Scene_PrefabAsset_DoesNotInject_WHEN_ContextIsolationIsTrue()
         {
             // Expect error logs for missing dependencies
-            LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency")); 
+            LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up scene
             TestScene scene = TestScene.Create(roots: 1, width: 1, depth: 2);
             TestScope scope = scene.Add<TestScope>("Root 1");
@@ -206,7 +214,7 @@ namespace Tests.Saneject.Editor.Context
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up scene
             TestScene scene = TestScene.Create(roots: 1, width: 1, depth: 2);
             TestPrefabAsset prefab = TestPrefabAsset.Create("Prefab Root", width: 1, depth: 2);
@@ -248,7 +256,7 @@ namespace Tests.Saneject.Editor.Context
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up scene
             TestScene scene = TestScene.Create(roots: 1, width: 1, depth: 2);
             ComponentDependency dependency = scene.Add<ComponentDependency>("Root 1");
@@ -288,7 +296,7 @@ namespace Tests.Saneject.Editor.Context
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up prefab asset
             TestPrefabAsset hostPrefab = TestPrefabAsset.Create("Host Root", width: 1, depth: 2);
             hostPrefab.Add<ComponentDependency>("Host Root");
@@ -366,14 +374,14 @@ namespace Tests.Saneject.Editor.Context
                 prefab.DeleteAsset();
             }
         }
-        
+
         [Test]
         public void PrefabAsset_OtherPrefabAsset_DoesNotInject_WHEN_ContextIsolationIsTrue()
         {
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up prefab assets
             TestPrefabAsset prefabOne = TestPrefabAsset.Create("Prefab Root A", width: 1, depth: 2);
             prefabOne.Add<TestScope>("Prefab Root A");
@@ -421,7 +429,7 @@ namespace Tests.Saneject.Editor.Context
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up scene
             TestScene scene = TestScene.Create(roots: 1, width: 1, depth: 2);
             ComponentDependency dependency = scene.Add<ComponentDependency>("Root 1");
@@ -465,7 +473,7 @@ namespace Tests.Saneject.Editor.Context
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up prefab asset
             TestPrefabAsset hostPrefab = TestPrefabAsset.Create("Host Root", width: 1, depth: 2);
             hostPrefab.Add<TestScope>("Host Root");
@@ -535,18 +543,26 @@ namespace Tests.Saneject.Editor.Context
                 ProjectSettings.UseContextIsolation = originalUseContextIsolation;
             }
         }
-        
+
         [Test]
         public void Scene_OtherScene_DoesNotInject_WHEN_ContextIsolationIsFalse()
         {
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up scenes
             TestScene sceneA = TestScene.Create(roots: 1, width: 1, depth: 2);
             sceneA.SaveToDisk();
-            TestScene sceneB = TestScene.Create(roots: 1, width: 1, depth: 2, newSceneMode: NewSceneMode.Additive);
+
+            TestScene sceneB = TestScene.Create
+            (
+                roots: 1,
+                width: 1,
+                depth: 2,
+                newSceneMode: NewSceneMode.Additive
+            );
+
             sceneB.SaveToDisk();
             TestScope scope = sceneA.Add<TestScope>("Root 1");
             SingleConcreteComponentTarget target = sceneA.Add<SingleConcreteComponentTarget>("Root 1/Child 1");
@@ -618,7 +634,7 @@ namespace Tests.Saneject.Editor.Context
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up scene
             TestScene scene = TestScene.Create(roots: 1, width: 1, depth: 2);
             TestScope scope = scene.Add<TestScope>("Root 1");
@@ -842,14 +858,14 @@ namespace Tests.Saneject.Editor.Context
                 prefab.DeleteAsset();
             }
         }
-        
+
         [Test]
         public void PrefabAsset_OtherPrefabAsset_DoesNotInject_WHEN_ContextIsolationIsFalse()
         {
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up prefab assets
             TestPrefabAsset prefabOne = TestPrefabAsset.Create("Prefab Root A", width: 1, depth: 2);
             prefabOne.Add<TestScope>("Prefab Root A");
@@ -897,7 +913,7 @@ namespace Tests.Saneject.Editor.Context
             // Expect error logs for missing dependencies
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Could not locate dependency"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
-            
+
             // Set up scene
             TestScene scene = TestScene.Create(roots: 1, width: 1, depth: 2);
             ComponentDependency dependency = scene.Add<ComponentDependency>("Root 1");

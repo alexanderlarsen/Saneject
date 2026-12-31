@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
@@ -228,15 +227,19 @@ namespace Tests.Saneject.Editor.Editor.Inspector
                 .ToArray();
 
             // Assert
-            CollectionAssert.AreEqual(new[]
-            {
-                "basePublic",
-                "baseSerialized",
-                "baseInterface",
-                "readOnlyDependency",
-                "derivedPublic",
-                "injectedDependency"
-            }, fieldInfos.Select(x => x.Name).ToArray());
+            CollectionAssert.AreEqual
+            (
+                new[]
+                {
+                    "basePublic",
+                    "baseSerialized",
+                    "baseInterface",
+                    "readOnlyDependency",
+                    "derivedPublic",
+                    "injectedDependency"
+                },
+                fieldInfos.Select(x => x.Name).ToArray()
+            );
         }
 
         [Test]

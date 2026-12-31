@@ -12,7 +12,7 @@ namespace Plugins.Saneject.Runtime.Bindings.Asset
         private readonly AssetBinding binding;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AssetFilterBuilder{TAsset}"/> class.
+        /// Initializes a new instance of the <see cref="AssetFilterBuilder{TAsset}" /> class.
         /// </summary>
         /// <param name="binding">The asset binding to configure.</param>
         public AssetFilterBuilder(AssetBinding binding)
@@ -29,12 +29,14 @@ namespace Plugins.Saneject.Runtime.Bindings.Asset
         /// <returns>The builder instance for fluent chaining.</returns>
         public AssetFilterBuilder<TAsset> Where(Func<TAsset, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new AssetFilter
                 (
                     AssetFilterType.Where,
                     o => o is TAsset t && predicate(t)
-                ));
+                )
+            );
 
             return this;
         }

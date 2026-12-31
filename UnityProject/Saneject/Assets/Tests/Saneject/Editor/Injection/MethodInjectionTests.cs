@@ -166,6 +166,7 @@ namespace Tests.Saneject.Editor.Injection
 
             // Find dependencies
             ComponentDependency singleDependency = scene.Add<ComponentDependency>("Root 1");
+
             ComponentDependency[] dependencies =
             {
                 singleDependency,
@@ -326,9 +327,12 @@ namespace Tests.Saneject.Editor.Injection
         public void Inject_WHEN_MethodThrows_LogsInjectMethodInvocationError_ContinuesRunAndInjectsOtherMembers()
         {
             // Expect logs
-            LogAssert.Expect(
+            LogAssert.Expect
+            (
                 LogType.Error,
-                new Regex(@"^Saneject: Inject method invocation error \[Method: Root 1/ThrowingMethodTarget/Inject\] \| Exception details in next log:$"));
+                new Regex(@"^Saneject: Inject method invocation error \[Method: Root 1/ThrowingMethodTarget/Inject\] \| Exception details in next log:$")
+            );
+
             LogAssert.Expect(LogType.Exception, new Regex("Inject method exception"));
             LogAssert.Expect(LogType.Error, new Regex("^Saneject: Injection complete"));
 

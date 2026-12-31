@@ -18,26 +18,32 @@ namespace Plugins.Saneject.Editor.Data.Graph.Nodes
 
             FieldNodes = component
                 .GetInjectionFieldsDeep()
-                .Select(result => new FieldNode
+                .Select
                 (
-                    owner: result.Owner,
-                    fieldInfo: result.FieldInfo,
-                    componentNode: this,
-                    pathFromComponent: result.Path,
-                    injectAttribute: result.InjectAttribute
-                ))
+                    result => new FieldNode
+                    (
+                        owner: result.Owner,
+                        fieldInfo: result.FieldInfo,
+                        componentNode: this,
+                        pathFromComponent: result.Path,
+                        injectAttribute: result.InjectAttribute
+                    )
+                )
                 .ToList();
 
             MethodNodes = component
                 .GetInjectionMethodsDeep()
-                .Select(result => new MethodNode
+                .Select
                 (
-                    owner: result.Owner,
-                    methodInfo: result.MethodInfo,
-                    componentNode: this,
-                    pathFromComponent: result.Path,
-                    injectAttribute: result.InjectAttribute
-                ))
+                    result => new MethodNode
+                    (
+                        owner: result.Owner,
+                        methodInfo: result.MethodInfo,
+                        componentNode: this,
+                        pathFromComponent: result.Path,
+                        injectAttribute: result.InjectAttribute
+                    )
+                )
                 .ToList();
         }
 

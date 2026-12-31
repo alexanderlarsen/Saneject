@@ -14,7 +14,7 @@ namespace Plugins.Saneject.Runtime.Bindings.Asset
         public string AssetPath { get; set; }
 
         /// <summary>
-        /// The <see cref="AssetLoadType"/> used to load the asset.
+        /// The <see cref="AssetLoadType" /> used to load the asset.
         /// </summary>
         public AssetLoadType AssetLoadType { get; set; }
     }

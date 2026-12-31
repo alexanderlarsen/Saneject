@@ -43,6 +43,7 @@ namespace Tests.Saneject.Editor.Editor.Menus
             AssetDependency dependency = ScriptableObject.CreateInstance<AssetDependency>();
             string assetPath = AssetDatabase.GenerateUniqueAssetPath("Assets/Tests/Saneject/Fixtures/CreateScopeMenuItemsTests.asset");
             AssetDatabase.CreateAsset(dependency, assetPath);
+
             MethodInfo getSelectedFolderMethod = typeof(CreateScopeMenuItems).GetMethod
             (
                 "GetSelectedFolder",
@@ -72,6 +73,7 @@ namespace Tests.Saneject.Editor.Editor.Menus
         {
             // Set up folder
             Object folder = AssetDatabase.LoadAssetAtPath<Object>("Assets/Tests/Saneject/Fixtures");
+
             MethodInfo getSelectedFolderMethod = typeof(CreateScopeMenuItems).GetMethod
             (
                 "GetSelectedFolder",
@@ -105,15 +107,25 @@ namespace Tests.Saneject.Editor.Editor.Menus
 
             // Assert
             Assert.That(getCodeStringMethod, Is.Not.Null);
-            Assert.That(NormalizeLineEndings(codeString), Is.EqualTo(NormalizeLineEndings(
-$@"using Plugins.Saneject.Runtime.Scopes;
+
+            Assert.That
+            (
+                NormalizeLineEndings(codeString),
+                Is.EqualTo
+                (
+                    NormalizeLineEndings
+                    (
+                        @"using Plugins.Saneject.Runtime.Scopes;
 
 public class MyScope : Scope
-{{
+{
     protected override void DeclareBindings()
-    {{
-    }}
-}}")));
+    {
+    }
+}"
+                    )
+                )
+            );
         }
 
         [Test]
@@ -131,18 +143,28 @@ public class MyScope : Scope
 
             // Assert
             Assert.That(getCodeStringMethod, Is.Not.Null);
-            Assert.That(NormalizeLineEndings(codeString), Is.EqualTo(NormalizeLineEndings(
-$@"using Plugins.Saneject.Runtime.Scopes;
+
+            Assert.That
+            (
+                NormalizeLineEndings(codeString),
+                Is.EqualTo
+                (
+                    NormalizeLineEndings
+                    (
+                        @"using Plugins.Saneject.Runtime.Scopes;
 
 namespace Tests.Generated
-{{
+{
     public class MyScope : Scope
-    {{
+    {
         protected override void DeclareBindings()
-        {{
-        }}
-    }}
-}}")));
+        {
+        }
+    }
+}"
+                    )
+                )
+            );
         }
 
         private static string NormalizeLineEndings(string input)

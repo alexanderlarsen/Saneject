@@ -51,11 +51,15 @@ namespace Tests.Saneject.Editor.Editor.Menus
                     Selection.gameObjects
                 );
 
-                CollectionAssert.AreEquivalent(new Object[]
-                {
-                    prefabInstanceOne.GetTransform("Prefab Root").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root/Child 1").gameObject
-                }, selection);
+                CollectionAssert.AreEquivalent
+                (
+                    new Object[]
+                    {
+                        prefabInstanceOne.GetTransform("Prefab Root").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root/Child 1").gameObject
+                    },
+                    selection
+                );
             }
             finally
             {
@@ -85,17 +89,21 @@ namespace Tests.Saneject.Editor.Editor.Menus
                     Selection.gameObjects
                 );
 
-                CollectionAssert.AreEquivalent(new Object[]
-                {
-                    scene.GetTransform("Root 1").gameObject,
-                    scene.GetTransform("Root 1/Child 1").gameObject,
-                    scene.GetTransform("Root 1/Child 2").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root/Child 1").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root/Scene Child").gameObject,
-                    prefabInstanceTwo.GetTransform("Prefab Root").gameObject,
-                    prefabInstanceTwo.GetTransform("Prefab Root/Child 1").gameObject
-                }, selection);
+                CollectionAssert.AreEquivalent
+                (
+                    new Object[]
+                    {
+                        scene.GetTransform("Root 1").gameObject,
+                        scene.GetTransform("Root 1/Child 1").gameObject,
+                        scene.GetTransform("Root 1/Child 2").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root/Child 1").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root/Scene Child").gameObject,
+                        prefabInstanceTwo.GetTransform("Prefab Root").gameObject,
+                        prefabInstanceTwo.GetTransform("Prefab Root/Child 1").gameObject
+                    },
+                    selection
+                );
             }
             finally
             {
@@ -122,6 +130,7 @@ namespace Tests.Saneject.Editor.Editor.Menus
                     scene.GetTransform("Root 1/Child 1").gameObject,
                     prefabInstanceOne.GetTransform("Prefab Root/Child 1").gameObject
                 };
+
                 ProjectSettings.UseContextIsolation = true;
 
                 Object[] selection = SceneHierarchyUtility.GetSameContextInHierarchySelection
@@ -129,15 +138,19 @@ namespace Tests.Saneject.Editor.Editor.Menus
                     Selection.gameObjects
                 );
 
-                CollectionAssert.AreEquivalent(new Object[]
-                {
-                    scene.GetTransform("Root 1").gameObject,
-                    scene.GetTransform("Root 1/Child 1").gameObject,
-                    scene.GetTransform("Root 1/Child 2").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root/Child 1").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root/Scene Child").gameObject
-                }, selection);
+                CollectionAssert.AreEquivalent
+                (
+                    new Object[]
+                    {
+                        scene.GetTransform("Root 1").gameObject,
+                        scene.GetTransform("Root 1/Child 1").gameObject,
+                        scene.GetTransform("Root 1/Child 2").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root/Child 1").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root/Scene Child").gameObject
+                    },
+                    selection
+                );
             }
             finally
             {
@@ -167,17 +180,21 @@ namespace Tests.Saneject.Editor.Editor.Menus
                     Selection.gameObjects
                 );
 
-                CollectionAssert.AreEquivalent(new Object[]
-                {
-                    scene.GetTransform("Root 1").gameObject,
-                    scene.GetTransform("Root 1/Child 1").gameObject,
-                    scene.GetTransform("Root 1/Child 2").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root/Child 1").gameObject,
-                    prefabInstanceOne.GetTransform("Prefab Root/Scene Child").gameObject,
-                    prefabInstanceTwo.GetTransform("Prefab Root").gameObject,
-                    prefabInstanceTwo.GetTransform("Prefab Root/Child 1").gameObject
-                }, selection);
+                CollectionAssert.AreEquivalent
+                (
+                    new Object[]
+                    {
+                        scene.GetTransform("Root 1").gameObject,
+                        scene.GetTransform("Root 1/Child 1").gameObject,
+                        scene.GetTransform("Root 1/Child 2").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root/Child 1").gameObject,
+                        prefabInstanceOne.GetTransform("Prefab Root/Scene Child").gameObject,
+                        prefabInstanceTwo.GetTransform("Prefab Root").gameObject,
+                        prefabInstanceTwo.GetTransform("Prefab Root/Child 1").gameObject
+                    },
+                    selection
+                );
             }
             finally
             {
@@ -203,6 +220,7 @@ namespace Tests.Saneject.Editor.Editor.Menus
                     hostStage.GetTransform("Host Root/Child 1").gameObject,
                     nestedInstanceOne.GetTransform("Nested Root/Child 1").gameObject
                 };
+
                 ProjectSettings.UseContextIsolation = true;
 
                 Object[] selection = SceneHierarchyUtility.GetSameContextInHierarchySelection
@@ -210,14 +228,18 @@ namespace Tests.Saneject.Editor.Editor.Menus
                     Selection.gameObjects
                 );
 
-                CollectionAssert.AreEquivalent(new Object[]
-                {
-                    hostStage.GetTransform("Host Root").gameObject,
-                    hostStage.GetTransform("Host Root/Child 1").gameObject,
-                    hostStage.GetTransform("Host Root/Child 2").gameObject,
-                    nestedInstanceOne.GetTransform("Nested Root").gameObject,
-                    nestedInstanceOne.GetTransform("Nested Root/Child 1").gameObject
-                }, selection);
+                CollectionAssert.AreEquivalent
+                (
+                    new Object[]
+                    {
+                        hostStage.GetTransform("Host Root").gameObject,
+                        hostStage.GetTransform("Host Root/Child 1").gameObject,
+                        hostStage.GetTransform("Host Root/Child 2").gameObject,
+                        nestedInstanceOne.GetTransform("Nested Root").gameObject,
+                        nestedInstanceOne.GetTransform("Nested Root/Child 1").gameObject
+                    },
+                    selection
+                );
             }
             finally
             {

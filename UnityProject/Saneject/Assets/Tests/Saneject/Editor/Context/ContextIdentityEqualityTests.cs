@@ -34,7 +34,15 @@ namespace Tests.Saneject.Editor.Context
             // Set up scenes
             TestScene sceneA = TestScene.Create(roots: 1, width: 1, depth: 2);
             sceneA.SaveToDisk();
-            TestScene sceneB = TestScene.Create(roots: 1, width: 1, depth: 2, newSceneMode: NewSceneMode.Additive);
+
+            TestScene sceneB = TestScene.Create
+            (
+                roots: 1,
+                width: 1,
+                depth: 2,
+                newSceneMode: NewSceneMode.Additive
+            );
+
             sceneB.SaveToDisk();
 
             try

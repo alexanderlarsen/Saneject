@@ -14,7 +14,14 @@ namespace DevTools.Editor.VersionTool
         private const string PackagePathKey = "Saneject.VersionTool.PackagePath";
         private const string PackageRootAssetPath = "Assets/Plugins/Saneject";
 
-        private static readonly string RepoRootPath = Path.Combine(Application.dataPath, "..", "..", "..");
+        private static readonly string RepoRootPath = Path.Combine
+        (
+            Application.dataPath,
+            "..",
+            "..",
+            ".."
+        );
+
         private static readonly string ChangelogPath = Path.Combine(RepoRootPath, "CHANGELOG.md");
         private static readonly string PackageJsonPath = Path.Combine(RepoRootPath, @"UnityProject\Saneject\Assets\Plugins\Saneject\package.json");
         private static readonly string SamplesPath = Path.Combine(RepoRootPath, @"UnityProject\Saneject\Assets\Plugins\Saneject\Samples");

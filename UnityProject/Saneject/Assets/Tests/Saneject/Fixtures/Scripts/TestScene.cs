@@ -16,7 +16,6 @@ namespace Tests.Saneject.Fixtures.Scripts
         private readonly Dictionary<string, Transform> transformCache = new();
         private readonly Dictionary<(string path, Type type), Component> componentCache = new();
         private readonly List<GameObject> roots = new();
-        private string scenePath;
 
         private TestScene(
             int rootCount,
@@ -29,8 +28,9 @@ namespace Tests.Saneject.Fixtures.Scripts
         }
 
         public IReadOnlyList<GameObject> Roots => roots;
+        public string ScenePath { get; private set; }
+
         public Scene Scene { get; private set; }
-        public string ScenePath => scenePath;
 
         public static TestScene Create(
             int roots,
@@ -87,10 +87,10 @@ namespace Tests.Saneject.Fixtures.Scripts
         public T[] AddToAllTransforms<T>() where T : Component
         {
             List<T> components = new();
-            
+
             foreach ((string path, Transform _) in transformCache)
                 components.Add(Add<T>(path));
-            
+
             return components.ToArray();
         }
 
@@ -129,15 +129,15 @@ namespace Tests.Saneject.Fixtures.Scripts
                 }
             }
 
-            scenePath ??= AssetDatabase.GenerateUniqueAssetPath($"{targetFolderPath}/TestScene.unity");
-            EditorSceneManager.SaveScene(Scene, scenePath);
-            return scenePath;
+            ScenePath ??= AssetDatabase.GenerateUniqueAssetPath($"{targetFolderPath}/TestScene.unity");
+            EditorSceneManager.SaveScene(Scene, ScenePath);
+            return ScenePath;
         }
 
         public bool DeleteFromDisk()
         {
-            return !string.IsNullOrEmpty(scenePath) &&
-                   AssetDatabase.DeleteAsset(scenePath);
+            return !string.IsNullOrEmpty(ScenePath) &&
+                   AssetDatabase.DeleteAsset(ScenePath);
         }
 
         private void CreateHierarchy(NewSceneMode newSceneMode)

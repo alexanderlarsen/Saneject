@@ -11,7 +11,7 @@ namespace Plugins.Saneject.Editor.Extensions
 #if UNITY_6000_4_OR_NEWER
             return (long)scene.handle.GetRawData();
 #else
-            return (int)scene.handle;
+            return scene.handle;
 #endif
         }
     }

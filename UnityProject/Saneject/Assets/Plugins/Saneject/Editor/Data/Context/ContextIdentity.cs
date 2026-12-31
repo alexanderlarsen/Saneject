@@ -36,7 +36,8 @@ namespace Plugins.Saneject.Editor.Data.Context
             sb.Append(ObjectNames.NicifyVariableName(Type.ToString()));
             sb.Append(" (");
 
-            sb.Append(
+            sb.Append
+            (
                 ProjectSettings.UseContextIsolation
                     ? $"ID: {Id}"
                     : "Context Isolation Off"
@@ -57,9 +58,11 @@ namespace Plugins.Saneject.Editor.Data.Context
             };
 
             if (!gameObject)
-                throw new ArgumentException(
+                throw new ArgumentException
+                (
                     $"ContextIdentity requires a GameObject or Component, got {obj?.GetType().Name ?? "null"}",
-                    nameof(obj));
+                    nameof(obj)
+                );
 
             PrefabStage currentPrefabStage = PrefabStageUtility.GetCurrentPrefabStage();
             bool isInCurrentPrefabStage = currentPrefabStage && gameObject.scene == currentPrefabStage.scene;
@@ -98,7 +101,8 @@ namespace Plugins.Saneject.Editor.Data.Context
                     containerKey: prefabAssetRoot.GetInstanceIDCompat()
                 ); // Prefab asset
 
-            return new ContextData(
+            return new ContextData
+            (
                 type: ContextType.SceneObject,
                 key: gameObject.scene.GetHandleCompat(),
                 containerType: ContextType.SceneObject,

@@ -120,7 +120,10 @@ namespace Plugins.Saneject.Editor.Menus.Toolbar
         private static ScriptableObject GetToolbarInstance()
         {
             Object[] toolbars = Resources.FindObjectsOfTypeAll(ToolbarType);
-            return toolbars.Length > 0 ? toolbars[0] as ScriptableObject : null;
+
+            return toolbars.Length > 0
+                ? toolbars[0] as ScriptableObject
+                : null;
         }
 
         private static void UpdateToolbar(PlayModeStateChange _)

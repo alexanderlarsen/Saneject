@@ -125,9 +125,7 @@ namespace Tests.Saneject.Fixtures.Scripts
             if (prefabStage != null &&
                 prefabStage.prefabContentsRoot == Root &&
                 string.Equals(prefabStage.assetPath, AssetPath, StringComparison.Ordinal))
-            {
                 return;
-            }
 
             throw new InvalidOperationException($"GameObject '{Root.name}' is not an instance of prefab asset: {AssetPath}");
         }

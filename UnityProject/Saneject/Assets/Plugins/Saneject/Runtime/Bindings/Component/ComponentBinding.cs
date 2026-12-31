@@ -1,13 +1,14 @@
-﻿using System.ComponentModel;
-using Plugins.Saneject.Runtime.Proxy;
-using UnityEngine;
+﻿using EditorBrowsableState = System.ComponentModel.EditorBrowsableState;
+using FindObjectsInactive = UnityEngine.FindObjectsInactive;
+using FindObjectsSortMode = UnityEngine.FindObjectsSortMode;
+using Transform = UnityEngine.Transform;
 
 namespace Plugins.Saneject.Runtime.Bindings.Component
 {
     /// <summary>
-    /// Represents a binding to a Unity <see cref="Component"/>.
+    /// Represents a binding to a Unity <see cref="Component" />.
     /// </summary>
-    [EditorBrowsable(EditorBrowsableState.Never)]
+    [System.ComponentModel.EditorBrowsable(EditorBrowsableState.Never)]
     public class ComponentBinding : Binding
     {
         /// <summary>
@@ -16,7 +17,7 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         public SearchOrigin SearchOrigin { get; set; }
 
         /// <summary>
-        /// Specifies the direction to search for the component from the <see cref="SearchOrigin"/>.
+        /// Specifies the direction to search for the component from the <see cref="SearchOrigin" />.
         /// </summary>
         public SearchDirection SearchDirection { get; set; }
 
@@ -31,23 +32,18 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         public FindObjectsSortMode FindObjectsSortMode { get; set; }
 
         /// <summary>
-        /// A custom <see cref="Transform"/> used as the search origin when <see cref="SearchOrigin"/> is set to <see cref="SearchOrigin.CustomTargetTransform"/>.
+        /// A custom <see cref="UnityEngine.Transform" /> used as the search origin when <see cref="SearchOrigin" /> is set to <see cref="SearchOrigin.CustomTargetTransform" />.
         /// </summary>
         public Transform CustomTargetTransform { get; set; }
 
         /// <summary>
-        /// Indicates whether to include the origin <see cref="Transform"/> itself in the search.
+        /// Indicates whether to include the origin <see cref="Transform" /> itself in the search.
         /// </summary>
         public bool IncludeSelfInSearch { get; set; }
 
         /// <summary>
-        /// The index of the child to search for when <see cref="SearchDirection"/> is set to <see cref="SearchDirection.ChildAtIndex"/>.
+        /// The index of the child to search for when <see cref="SearchDirection" /> is set to <see cref="SearchDirection.ChildAtIndex" />.
         /// </summary>
         public int ChildIndexForSearch { get; set; }
-
-        /// <summary>
-        /// The <see cref="RuntimeProxyConfig"/> associated with this binding - if any.
-        /// </summary>
-        public RuntimeProxyConfig RuntimeProxyConfig { get; set; }
     }
 }

@@ -265,7 +265,13 @@ namespace Tests.Saneject.Editor.Graph
 
             try
             {
-                return GraphFilter.ApplyWalkFilter(graph, startTransforms, contextWalkFilter, progressTracker);
+                return GraphFilter.ApplyWalkFilter
+                (
+                    graph,
+                    startTransforms,
+                    contextWalkFilter,
+                    progressTracker
+                );
             }
             finally
             {

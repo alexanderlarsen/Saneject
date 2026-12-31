@@ -64,10 +64,15 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 // Assert
                 Assert.That(enabledAssets, Is.Not.Null);
                 Assert.That(enabledAssets.Length, Is.EqualTo(1));
-                CollectionAssert.AreEqual(new[]
-                {
-                    firstPrefab.AssetPath
-                }, enabledAssets.Select(asset => asset.GetAssetPath()).ToArray());
+
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        firstPrefab.AssetPath
+                    },
+                    enabledAssets.Select(asset => asset.GetAssetPath()).ToArray()
+                );
             }
             finally
             {
@@ -123,17 +128,25 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
             {
                 // Add asset
                 assetList.TryAddAssetByPath<PrefabAssetData>(firstPrefab.AssetPath);
-                string[] missingGuids = assetList.FindGuidsNotInList(new[]
-                {
-                    AssetDatabase.AssetPathToGUID(firstPrefab.AssetPath),
-                    AssetDatabase.AssetPathToGUID(secondPrefab.AssetPath)
-                }).ToArray();
+
+                string[] missingGuids = assetList.FindGuidsNotInList
+                (
+                    new[]
+                    {
+                        AssetDatabase.AssetPathToGUID(firstPrefab.AssetPath),
+                        AssetDatabase.AssetPathToGUID(secondPrefab.AssetPath)
+                    }
+                ).ToArray();
 
                 // Assert
-                CollectionAssert.AreEqual(new[]
-                {
-                    AssetDatabase.AssetPathToGUID(secondPrefab.AssetPath)
-                }, missingGuids);
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        AssetDatabase.AssetPathToGUID(secondPrefab.AssetPath)
+                    },
+                    missingGuids
+                );
             }
             finally
             {
@@ -163,15 +176,19 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 assetList.Sort();
 
                 // Assert
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Prefab B",
-                    "Prefab A"
-                }, new[]
-                {
-                    assetList.GetElementAt(0).GetAssetName(),
-                    assetList.GetElementAt(1).GetAssetName()
-                });
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Prefab B",
+                        "Prefab A"
+                    },
+                    new[]
+                    {
+                        assetList.GetElementAt(0).GetAssetName(),
+                        assetList.GetElementAt(1).GetAssetName()
+                    }
+                );
             }
             finally
             {

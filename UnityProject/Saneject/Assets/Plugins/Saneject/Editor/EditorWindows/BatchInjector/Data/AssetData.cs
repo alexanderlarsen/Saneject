@@ -26,7 +26,7 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Data
 
         [SerializeField]
         private InjectionStatus status;
-        
+
         [SerializeField]
         private ContextWalkFilter walkFilter;
 
@@ -45,7 +45,7 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Data
             get => status;
             set => status = value;
         }
-        
+
         public ContextWalkFilter ContextWalkFilter
         {
             get => walkFilter;

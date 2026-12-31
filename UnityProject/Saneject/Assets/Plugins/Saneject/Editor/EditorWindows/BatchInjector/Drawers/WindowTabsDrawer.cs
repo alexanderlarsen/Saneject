@@ -128,7 +128,8 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Drawers
             (string label, Action onClick)[] buttons)
         {
             AssetListDrawer.DrawListHeader
-            (title: title,
+            (
+                title: title,
                 buttons: buttons,
                 repaint: repaint
             );

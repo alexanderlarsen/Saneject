@@ -15,7 +15,14 @@ namespace Plugins.Saneject.Editor.Data.Graph.Nodes
             ComponentNode componentNode,
             string pathFromComponent,
             InjectAttribute injectAttribute)
-            : base(owner, fieldInfo, componentNode, pathFromComponent, injectAttribute)
+            : base
+            (
+                owner,
+                fieldInfo,
+                componentNode,
+                pathFromComponent,
+                injectAttribute
+            )
         {
             FieldInfo = fieldInfo;
             FieldType = fieldInfo.FieldType;

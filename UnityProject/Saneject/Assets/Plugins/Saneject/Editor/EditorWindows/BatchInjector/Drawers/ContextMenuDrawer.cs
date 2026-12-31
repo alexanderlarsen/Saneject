@@ -46,7 +46,14 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Drawers
             (
                 label: $"Inject {(selected.Count > 0 ? selected.Count + " " : "")}Selected {(tab == WindowTab.Scenes ? "Scene" : "Prefab")}{(selected.Count == 1 ? "" : "s")}",
                 isEnabled: hasSelection,
-                onClick: () => InjectSelection(batchInjectorData, reorderableList, assetList, tab, selected)
+                onClick: () => InjectSelection
+                (
+                    batchInjectorData,
+                    reorderableList,
+                    assetList,
+                    tab,
+                    selected
+                )
             );
 
             menu.AddSeparator("");
@@ -80,7 +87,13 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Drawers
             (
                 label: "Remove",
                 isEnabled: hasSelection,
-                onClick: () => RemoveSelected(batchInjectorData, reorderableList, assetList, selected)
+                onClick: () => RemoveSelected
+                (
+                    batchInjectorData,
+                    reorderableList,
+                    assetList,
+                    selected
+                )
             );
 
             menu.AddSeparator("");
@@ -106,7 +119,13 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Drawers
                     (
                         label: $"{walkFilterBaseLabel}/{ObjectNames.NicifyVariableName(value.ToString())}",
                         isEnabled: true,
-                        onClick: () => SetSelectedContextFilter(batchInjectorData, assetList, selected, captured)
+                        onClick: () => SetSelectedContextFilter
+                        (
+                            batchInjectorData,
+                            assetList,
+                            selected,
+                            captured
+                        )
                     );
                 }
 

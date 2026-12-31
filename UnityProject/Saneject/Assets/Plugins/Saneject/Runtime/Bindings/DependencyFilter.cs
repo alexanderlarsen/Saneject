@@ -10,7 +10,7 @@ namespace Plugins.Saneject.Runtime.Bindings
     public abstract class DependencyFilter
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DependencyFilter"/> class.
+        /// Initializes a new instance of the <see cref="DependencyFilter" /> class.
         /// </summary>
         /// <param name="filter">The predicate used to filter dependencies.</param>
         protected DependencyFilter(Func<object, bool> filter)

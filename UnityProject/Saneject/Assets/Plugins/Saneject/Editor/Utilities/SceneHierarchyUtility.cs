@@ -18,8 +18,9 @@ namespace Plugins.Saneject.Editor.Utilities
         public static Object[] GetSameContextInSceneSelection(IEnumerable<GameObject> selectedGameObjects)
         {
             HashSet<GameObject> selected = selectedGameObjects?
-                .Where(x => x)
-                .ToHashSet() ?? new HashSet<GameObject>();
+                                               .Where(x => x)
+                                               .ToHashSet() ??
+                                           new HashSet<GameObject>();
 
             IEnumerable<GameObject> validGameObjects = Object
                 .FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None)
@@ -40,8 +41,9 @@ namespace Plugins.Saneject.Editor.Utilities
         public static Object[] GetSameContextInHierarchySelection(IEnumerable<GameObject> selectedGameObjects)
         {
             HashSet<GameObject> selected = selectedGameObjects?
-                .Where(x => x)
-                .ToHashSet() ?? new HashSet<GameObject>();
+                                               .Where(x => x)
+                                               .ToHashSet() ??
+                                           new HashSet<GameObject>();
 
             HashSet<Transform> roots = selected
                 .Select(x => x.transform.root)
@@ -93,21 +95,29 @@ namespace Plugins.Saneject.Editor.Utilities
 
                     while (current)
                     {
-                        setExpanded!.Invoke(window, new object[]
-                        {
-                            current.gameObject.GetInstanceIDBoxedCompat(),
-                            true
-                        });
+                        setExpanded!.Invoke
+                        (
+                            window,
+                            new[]
+                            {
+                                current.gameObject.GetInstanceIDBoxedCompat(),
+                                true
+                            }
+                        );
 
                         current = current.parent;
                     }
 
                     // Finally expand the object itself
-                    setExpanded!.Invoke(window, new object[]
-                    {
-                        gameObject.GetInstanceIDBoxedCompat(),
-                        true
-                    });
+                    setExpanded!.Invoke
+                    (
+                        window,
+                        new[]
+                        {
+                            gameObject.GetInstanceIDBoxedCompat(),
+                            true
+                        }
+                    );
                 }
             }
             catch (Exception)

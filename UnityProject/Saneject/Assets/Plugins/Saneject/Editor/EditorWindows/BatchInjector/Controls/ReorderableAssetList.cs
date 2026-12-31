@@ -76,10 +76,26 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
             float y = rect.y;
             float height = rect.height;
 
-            DrawToggle(assetData, x, y, toggleWidth, height);
+            DrawToggle
+            (
+                assetData,
+                x,
+                y,
+                toggleWidth,
+                height
+            );
+
             x += toggleWidth + space;
 
-            DrawObjectField(elementAsset, x, y, objectFieldWidth, height);
+            DrawObjectField
+            (
+                elementAsset,
+                x,
+                y,
+                objectFieldWidth,
+                height
+            );
+
             x += objectFieldWidth + space;
 
             const float rightReserved = statusWidth + contextWalkFilterWidth + space * 2;
@@ -88,13 +104,37 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
             if (pathLabelWidth < 0f)
                 pathLabelWidth = 0f;
 
-            DrawPathLabel(assetData, elementAsset, x, y, pathLabelWidth, height);
+            DrawPathLabel
+            (
+                assetData,
+                elementAsset,
+                x,
+                y,
+                pathLabelWidth,
+                height
+            );
+
             x += pathLabelWidth + space;
 
-            DrawContextWalkFilter(assetData, x, y, contextWalkFilterWidth, height);
+            DrawContextWalkFilter
+            (
+                assetData,
+                x,
+                y,
+                contextWalkFilterWidth,
+                height
+            );
+
             x += contextWalkFilterWidth + space;
 
-            DrawStatusLabel(assetData, x, y, statusWidth, height);
+            DrawStatusLabel
+            (
+                assetData,
+                x,
+                y,
+                statusWidth,
+                height
+            );
         }
 
         private void OnRemove(ReorderableList _)
@@ -103,19 +143,21 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
                 return;
 
             List<int> indices = selectedIndices?.Distinct()
-                .Where(i => i >= 0 && i < assetList.TotalCount)
-                .OrderByDescending(i => i)
-                .ToList() ?? new List<int>
-            {
-                index
-            };
+                                    .Where(i => i >= 0 && i < assetList.TotalCount)
+                                    .OrderByDescending(i => i)
+                                    .ToList() ??
+                                new List<int>
+                                {
+                                    index
+                                };
 
             if (!EditorUtility.DisplayDialog
                 (
                     title: "Batch Injector",
                     message: $"Remove {indices.Count} selected item{(indices.Count == 1 ? "" : "s")}?",
                     ok: "Yes",
-                    cancel: "No")
+                    cancel: "No"
+                )
                )
                 return;
 
@@ -145,7 +187,13 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
         {
             bool enabled = EditorGUI.Toggle
             (
-                position: new Rect(x, y, width, height),
+                position: new Rect
+                (
+                    x,
+                    y,
+                    width,
+                    height
+                ),
                 value: assetData.Enabled,
                 style: toggleStyle
             );
@@ -170,7 +218,13 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
             {
                 EditorGUI.ObjectField
                 (
-                    position: new Rect(x, y, width, height),
+                    position: new Rect
+                    (
+                        x,
+                        y,
+                        width,
+                        height
+                    ),
                     obj: asset,
                     objType: typeof(Object),
                     allowSceneObjects: false
@@ -198,7 +252,13 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
 
             EditorGUI.LabelField
             (
-                position: new Rect(x, y, width, height),
+                position: new Rect
+                (
+                    x,
+                    y,
+                    width,
+                    height
+                ),
                 label: pathLabelText,
                 style: pathLabelStyle
             );
@@ -214,7 +274,13 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
             if (assetData == null)
                 return;
 
-            Rect popupRect = new(x, y, width, height);
+            Rect popupRect = new
+            (
+                x,
+                y,
+                width,
+                height
+            );
 
             GUIContent content = new
             (
@@ -247,7 +313,7 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
                         func: () =>
                         {
                             assetData.ContextWalkFilter = selected;
-                            onModified?.Invoke(); 
+                            onModified?.Invoke();
                         }
                     );
                 }
@@ -267,7 +333,13 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
 
             EditorGUI.LabelField
             (
-                position: new Rect(x, y, width, height),
+                position: new Rect
+                (
+                    x,
+                    y,
+                    width,
+                    height
+                ),
                 label: GetInjectionStatusGUIContent(status),
                 style: statusLabelStyle
             );
@@ -281,30 +353,84 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Controls
         {
             toggleStyle ??= new GUIStyle(EditorStyles.toggle)
             {
-                margin = new RectOffset(0, 0, 0, 0),
-                padding = new RectOffset(0, 0, 0, 0)
+                margin = new RectOffset
+                (
+                    0,
+                    0,
+                    0,
+                    0
+                ),
+                padding = new RectOffset
+                (
+                    0,
+                    0,
+                    0,
+                    0
+                )
             };
 
             defaultPathLabelStyle ??= new GUIStyle(EditorStyles.miniLabel)
             {
-                margin = new RectOffset(0, 0, 0, 0),
-                padding = new RectOffset(0, 0, 0, 0)
+                margin = new RectOffset
+                (
+                    0,
+                    0,
+                    0,
+                    0
+                ),
+                padding = new RectOffset
+                (
+                    0,
+                    0,
+                    0,
+                    0
+                )
             };
 
             missingPathLabelStyle ??= new GUIStyle(EditorStyles.miniLabel)
             {
                 normal =
                 {
-                    textColor = new Color(0.9f, 0.45f, 0.4f, 1f)
+                    textColor = new Color
+                    (
+                        0.9f,
+                        0.45f,
+                        0.4f,
+                        1f
+                    )
                 },
-                margin = new RectOffset(0, 0, 0, 0),
-                padding = new RectOffset(0, 0, 0, 0)
+                margin = new RectOffset
+                (
+                    0,
+                    0,
+                    0,
+                    0
+                ),
+                padding = new RectOffset
+                (
+                    0,
+                    0,
+                    0,
+                    0
+                )
             };
 
             statusLabelStyle ??= new GUIStyle(EditorStyles.label)
             {
-                margin = new RectOffset(0, 0, 0, 0),
-                padding = new RectOffset(0, 0, 0, 0)
+                margin = new RectOffset
+                (
+                    0,
+                    0,
+                    0,
+                    0
+                ),
+                padding = new RectOffset
+                (
+                    0,
+                    0,
+                    0,
+                    0
+                )
             };
         }
 

@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using Plugins.Saneject.Editor.Data.Errors;
@@ -20,13 +19,12 @@ namespace Plugins.Saneject.Editor.Core
         {
             progressTracker.BeginSegment(stepCount: context.ActiveBindingNodes.Count);
 
-            Dictionary<Type, GlobalComponentBindingNode> existingGlobalMap = new();
             HashSet<BindingNode> existingBindings = new();
 
             foreach (BindingNode binding in context.ActiveBindingNodes)
             {
                 progressTracker.UpdateInfoText($"Validating binding: {SignatureUtility.GetBindingSignature(binding)}");
-                ValidateBinding(binding, context, existingGlobalMap, existingBindings);
+                ValidateBinding(binding, context, existingBindings);
                 progressTracker.NextStep();
             }
         }
@@ -34,7 +32,6 @@ namespace Plugins.Saneject.Editor.Core
         private static void ValidateBinding(
             BindingNode bindingNode,
             InjectionContext context,
-            Dictionary<Type, GlobalComponentBindingNode> existingGlobals,
             HashSet<BindingNode> existingBindings)
         {
             List<InjectionError> errors = new();
@@ -51,58 +48,8 @@ namespace Plugins.Saneject.Editor.Core
 
             switch (bindingNode)
             {
-                case GlobalComponentBindingNode globalBinding:
-                {
-                    if (existingGlobals.TryGetValue(globalBinding.ConcreteType, out GlobalComponentBindingNode existingGlobal))
-                        errors.Add
-                        (
-                            new InvalidBindingError
-                            (
-                                bindingNode: bindingNode,
-                                reason: $"Duplicate global binding '{globalBinding.ConcreteType.Name}' declared by '{globalBinding.ScopeNode.ScopeType.Name}'. Already owned by '{existingGlobal.ScopeNode.ScopeType.Name}'. Only one global per type is allowed."
-                            )
-                        );
-                    else
-                        existingGlobals.Add(globalBinding.ConcreteType, globalBinding);
-
-                    break;
-                }
-
                 case ComponentBindingNode componentBinding:
                 {
-                    if (componentBinding.RuntimeProxyConfig != null)
-                    {
-                        if (componentBinding.InterfaceType == null)
-                            errors.Add
-                            (
-                                new InvalidBindingError
-                                (
-                                    bindingNode: bindingNode,
-                                    reason: "RuntimeProxy bindings require an interface type. Use BindComponent<IInterface, Concrete>().FromProxy()."
-                                )
-                            );
-
-                        if (componentBinding.ConcreteType == null)
-                            errors.Add
-                            (
-                                new InvalidBindingError
-                                (
-                                    bindingNode: bindingNode,
-                                    reason: "RuntimeProxy bindings require an interface type. Use BindComponent<IInterface, Concrete>().FromProxy()."
-                                )
-                            );
-
-                        if (componentBinding.IsCollectionBinding)
-                            errors.Add
-                            (
-                                new InvalidBindingError
-                                (
-                                    bindingNode: bindingNode,
-                                    reason: "RuntimeProxy bindings must be single-value only. Collections cannot be resolved via a RuntimeProxy."
-                                )
-                            );
-                    }
-
                     if (componentBinding.ConcreteType != null && !typeof(Component).IsAssignableFrom(componentBinding.ConcreteType))
                         errors.Add
                         (
@@ -162,7 +109,8 @@ namespace Plugins.Saneject.Editor.Core
                     )
                 );
 
-            if (bindingNode.InterfaceType != null && bindingNode.ConcreteType != null &&
+            if (bindingNode.InterfaceType != null &&
+                bindingNode.ConcreteType != null &&
                 bindingNode.InterfaceType.IsInterface &&
                 !bindingNode.InterfaceType.IsAssignableFrom(bindingNode.ConcreteType))
                 errors.Add

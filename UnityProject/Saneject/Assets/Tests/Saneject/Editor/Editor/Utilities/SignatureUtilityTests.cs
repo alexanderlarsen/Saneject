@@ -6,7 +6,6 @@ using Tests.Saneject.Fixtures.Scripts;
 using Tests.Saneject.Fixtures.Scripts.Dependencies;
 using Tests.Saneject.Fixtures.Scripts.InjectionTargets;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace Tests.Saneject.Editor.Editor.Utilities
 {
@@ -67,38 +66,6 @@ namespace Tests.Saneject.Editor.Editor.Utilities
             // Assert
             Assert.That(bindingNode, Is.Not.Null);
             Assert.That(signature, Is.EqualTo("[Binding: BindAssets<IDependency, AssetDependency>().ToId(\"asset-qualified\").ToTarget<SingleConcreteAssetTarget>().ToMember(\"dependency\").FromFolder(\"Assets/Tests/Saneject/Fixtures/Resources\").Where(...) | Scope: TestScope]"));
-        }
-
-        [Test]
-        public void GetBindingSignature_GivenGlobalAndRuntimeProxyBindings_ReturnsReadableSignatures()
-        {
-            // Set up scene
-            TestScene scene = TestScene.Create(roots: 1, width: 1, depth: 1);
-            TestScope scope = scene.Add<TestScope>("Root 1");
-
-            // Bind
-            scope.BindGlobal<ComponentDependency>()
-                .FromTargetAncestors(includeSelf: true);
-
-            scope.BindComponent<IDependency, ComponentDependency>()
-                .FromRuntimeProxy();
-
-            // Find signatures
-            TransformNode transformNode = new(scene.GetTransform("Root 1"));
-            ScopeNode scopeNode = transformNode.DeclaredScopeNode;
-            Assert.That(scopeNode, Is.Not.Null);
-            GlobalComponentBindingNode globalBindingNode = scopeNode.BindingNodes.OfType<GlobalComponentBindingNode>().Single();
-            ComponentBindingNode runtimeProxyBindingNode = scopeNode.BindingNodes
-                .OfType<ComponentBindingNode>()
-                .Single(node => node.RuntimeProxyConfig != null);
-            string globalSignature = SignatureUtility.GetBindingSignature(globalBindingNode);
-            string runtimeProxySignature = SignatureUtility.GetBindingSignature(runtimeProxyBindingNode);
-
-            // Assert
-            Assert.That(globalBindingNode, Is.Not.Null);
-            Assert.That(runtimeProxyBindingNode, Is.Not.Null);
-            Assert.That(globalSignature, Is.EqualTo("[Binding: BindGlobal<ComponentDependency>().FromTargetAncestors() | Scope: TestScope]"));
-            Assert.That(runtimeProxySignature, Is.EqualTo("[Binding: BindComponent<IDependency, ComponentDependency>().FromRuntimeProxy().FromGlobalScope() | Scope: TestScope]"));
         }
 
         [Test]

@@ -3,9 +3,7 @@ using System.ComponentModel;
 using System.Linq;
 using Plugins.Saneject.Editor.Data.Errors;
 using Plugins.Saneject.Editor.Data.Graph.Nodes;
-using Plugins.Saneject.Editor.Data.Logging;
 using Plugins.Saneject.Editor.Extensions;
-using Object = UnityEngine.Object;
 
 // ReSharper disable LoopCanBePartlyConvertedToQuery
 
@@ -19,10 +17,7 @@ namespace Plugins.Saneject.Editor.Data.Injection
         private readonly HashSet<BindingNode> validBindingNodes = new();
         private readonly Dictionary<FieldNode, object> fieldNodeResolutionMap = new();
         private readonly Dictionary<MethodNode, IReadOnlyList<object>> methodNodeResolutionMap = new();
-        private readonly Dictionary<ScopeNode, IReadOnlyList<object>> scopeNodeGlobalResolutionMap = new();
-        private readonly List<(string path, Object instance)> createdProxyAssets = new();
         private readonly List<InjectionError> errors = new();
-        private readonly List<ComponentNode> proxySwapTargetNodes = new();
 
         public InjectionContext(
             IReadOnlyCollection<TransformNode> activeTransformNodes,
@@ -66,9 +61,7 @@ namespace Plugins.Saneject.Editor.Data.Injection
         public IReadOnlyCollection<BindingNode> UnusedBindingNodes => unusedBindingNodes;
         public IReadOnlyDictionary<FieldNode, object> FieldNodeResolutionMap => fieldNodeResolutionMap;
         public IReadOnlyDictionary<MethodNode, IReadOnlyList<object>> MethodNodeResolutionMap => methodNodeResolutionMap;
-        public IReadOnlyDictionary<ScopeNode, IReadOnlyList<object>> ScopeNodeGlobalResolutionMap => scopeNodeGlobalResolutionMap;
         public IReadOnlyCollection<InjectionError> Errors => errors;
-        public IReadOnlyCollection<(string path, Object instance)> CreatedProxyAssets => createdProxyAssets;
 
         public void RegisterValidBinding(BindingNode bindingNode)
         {
@@ -90,13 +83,6 @@ namespace Plugins.Saneject.Editor.Data.Injection
             this.errors.AddRange(errors);
         }
 
-        public void RegisterGlobalDependencies(
-            ScopeNode scopeNode,
-            IEnumerable<object> dependencies)
-        {
-            scopeNodeGlobalResolutionMap[scopeNode] = dependencies.ToList();
-        }
-
         public void RegisterFieldDependency(
             FieldNode fieldNode,
             object dependency)
@@ -111,18 +97,6 @@ namespace Plugins.Saneject.Editor.Data.Injection
             methodNodeResolutionMap[methodNode] = dependencies.ToList();
         }
 
-        public void RegisterCreatedProxyAsset(
-            Object instance,
-            string path)
-        {
-            createdProxyAssets.Add((path, instance));
-        }
-        
-        public void RegisterProxySwapTarget(ComponentNode componentNode)
-        {
-            proxySwapTargetNodes.Add(componentNode);
-        }
-
         public InjectionResults GetResults()
         {
             unusedBindingNodes.Clear();
@@ -135,9 +109,6 @@ namespace Plugins.Saneject.Editor.Data.Injection
             (
                 errors: errors,
                 unusedBindingNodes: unusedBindingNodes.Where(b => validBindingNodes.Contains(b)).ToList().AsReadOnly(),
-                createdProxyAssets: createdProxyAssets,
-                globalRegistrationCount: scopeNodeGlobalResolutionMap.Count,
-                proxySwapTargetsCount: proxySwapTargetNodes.Count,
                 injectedFieldCount: fieldNodeResolutionMap
                     .Keys
                     .Count(field => !field.IsPropertyBackingField),

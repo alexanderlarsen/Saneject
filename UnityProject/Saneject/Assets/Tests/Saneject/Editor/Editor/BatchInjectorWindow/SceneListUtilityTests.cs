@@ -28,7 +28,15 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
             TestScene firstScene = TestScene.Create(roots: 1, width: 1, depth: 1);
             string firstScenePath = $"{folderPath}/Scene 10.unity";
             EditorSceneManager.SaveScene(firstScene.Scene, firstScenePath);
-            TestScene secondScene = TestScene.Create(roots: 1, width: 1, depth: 1, newSceneMode: NewSceneMode.Additive);
+
+            TestScene secondScene = TestScene.Create
+            (
+                roots: 1,
+                width: 1,
+                depth: 1,
+                newSceneMode: NewSceneMode.Additive
+            );
+
             string secondScenePath = $"{folderPath}/Scene 2.unity";
             EditorSceneManager.SaveScene(secondScene.Scene, secondScenePath);
             BatchInjectorData batchInjectorData = new();
@@ -41,13 +49,18 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 // Assert
                 Assert.That(batchInjectorData.IsDirty, Is.True);
                 Assert.That(batchInjectorData.SceneList.TotalCount, Is.EqualTo(2));
-                CollectionAssert.AreEqual(new[]
-                {
-                    secondScenePath,
-                    firstScenePath
-                }, Enumerable.Range(0, batchInjectorData.SceneList.TotalCount)
-                    .Select(index => batchInjectorData.SceneList.GetElementAt(index).GetAssetPath())
-                    .ToArray());
+
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        secondScenePath,
+                        firstScenePath
+                    },
+                    Enumerable.Range(0, batchInjectorData.SceneList.TotalCount)
+                        .Select(index => batchInjectorData.SceneList.GetElementAt(index).GetAssetPath())
+                        .ToArray()
+                );
             }
             finally
             {
@@ -67,7 +80,15 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
             TestScene savedScene = TestScene.Create(roots: 1, width: 1, depth: 1);
             string savedScenePath = $"{folderPath}/Saved Scene.unity";
             EditorSceneManager.SaveScene(savedScene.Scene, savedScenePath);
-            TestScene.Create(roots: 1, width: 1, depth: 1, newSceneMode: NewSceneMode.Additive);
+
+            TestScene.Create
+            (
+                roots: 1,
+                width: 1,
+                depth: 1,
+                newSceneMode: NewSceneMode.Additive
+            );
+
             BatchInjectorData batchInjectorData = new();
 
             try
@@ -78,13 +99,18 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 // Assert
                 Assert.That(batchInjectorData.IsDirty, Is.True);
                 Assert.That(batchInjectorData.SceneList.TotalCount, Is.EqualTo(1));
-                CollectionAssert.AreEqual(new[]
-                {
-                    savedScenePath
-                }, new[]
-                {
-                    batchInjectorData.SceneList.GetElementAt(0).GetAssetPath()
-                });
+
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        savedScenePath
+                    },
+                    new[]
+                    {
+                        batchInjectorData.SceneList.GetElementAt(0).GetAssetPath()
+                    }
+                );
             }
             finally
             {

@@ -97,7 +97,6 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Data
         {
             SortingUtility.SortList(list, sortMode);
         }
- 
 
         public int FindIndexByPath(string path)
         {

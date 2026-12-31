@@ -12,26 +12,6 @@ namespace Plugins.Saneject.Runtime.Bindings
     public abstract class Binding
     {
         /// <summary>
-        /// The interface or abstract type that this binding satisfies.
-        /// </summary>
-        public Type InterfaceType { get; set; }
-
-        /// <summary>
-        /// The concrete type to resolve.
-        /// </summary>
-        public Type ConcreteType { get; set; }
-
-        /// <summary>
-        /// Indicates whether this binding represents a list or array.
-        /// </summary>
-        public bool IsCollectionBinding { get; set; }
-
-        /// <summary>
-        /// Indicates whether a specific locator strategy has been defined for this binding.
-        /// </summary>
-        public bool LocatorStrategySpecified { get; set; }
-
-        /// <summary>
         /// User supplied instances to use for resolution.
         /// </summary>
         public List<Object> ResolveFromInstances { get; } = new();
@@ -52,10 +32,30 @@ namespace Plugins.Saneject.Runtime.Bindings
         public List<Type> TargetTypeQualifiers { get; } = new();
 
         /// <summary>
-        /// A list of <see cref="DependencyFilter"/> used to further refine the selection of dependencies.
+        /// A list of <see cref="DependencyFilter" /> used to further refine the selection of dependencies.
         /// </summary>
         public List<DependencyFilter> DependencyFilters { get; } = new();
-        
+
+        /// <summary>
+        /// The interface or abstract type that this binding satisfies.
+        /// </summary>
+        public Type InterfaceType { get; set; }
+
+        /// <summary>
+        /// The concrete type to resolve.
+        /// </summary>
+        public Type ConcreteType { get; set; }
+
+        /// <summary>
+        /// Indicates whether this binding represents a list or array.
+        /// </summary>
+        public bool IsCollectionBinding { get; set; }
+
+        /// <summary>
+        /// Indicates whether a specific locator strategy has been defined for this binding.
+        /// </summary>
+        public bool LocatorStrategySpecified { get; set; }
+
         /// <summary>
         /// If an exception occurs during .FromMethod() materialization, this exception will be stored here.
         /// </summary>

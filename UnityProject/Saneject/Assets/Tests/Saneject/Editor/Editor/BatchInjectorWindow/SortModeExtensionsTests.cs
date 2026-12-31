@@ -25,18 +25,22 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
             }.Select(mode => mode.GetDisplayString()).ToArray();
 
             // Assert
-            CollectionAssert.AreEqual(new[]
-            {
-                "Name A-Z",
-                "Name Z-A",
-                "Path A-Z",
-                "Path Z-A",
-                "Enabled-Disabled",
-                "Disabled-Enabled",
-                "Success-Error",
-                "Error-Success",
-                "Custom"
-            }, displayStrings);
+            CollectionAssert.AreEqual
+            (
+                new[]
+                {
+                    "Name A-Z",
+                    "Name Z-A",
+                    "Path A-Z",
+                    "Path Z-A",
+                    "Enabled-Disabled",
+                    "Disabled-Enabled",
+                    "Success-Error",
+                    "Error-Success",
+                    "Custom"
+                },
+                displayStrings
+            );
         }
     }
 }

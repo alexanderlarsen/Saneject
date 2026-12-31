@@ -12,7 +12,7 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Utilities
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static class InjectionUtility
     {
-        public static bool TryInject( 
+        public static bool TryInject(
             IEnumerable<SceneAssetData> sceneAssets,
             IEnumerable<PrefabAssetData> prefabAssets)
         {

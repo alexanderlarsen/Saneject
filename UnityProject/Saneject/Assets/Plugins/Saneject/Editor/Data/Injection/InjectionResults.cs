@@ -4,9 +4,6 @@ using System.Linq;
 using Plugins.Saneject.Editor.Data.BatchInjection;
 using Plugins.Saneject.Editor.Data.Errors;
 using Plugins.Saneject.Editor.Data.Graph.Nodes;
-using Plugins.Saneject.Editor.Data.Logging;
-using UnityEditor.PackageManager;
-using UnityEngine;
 
 namespace Plugins.Saneject.Editor.Data.Injection
 {
@@ -15,7 +12,6 @@ namespace Plugins.Saneject.Editor.Data.Injection
     {
         private readonly List<InjectionError> errors = new();
         private readonly List<BindingNode> unusedBindingNodes = new();
-        private readonly List<(string path, Object instance)> createdProxyAssets = new();
 
         public InjectionResults()
         {
@@ -24,9 +20,6 @@ namespace Plugins.Saneject.Editor.Data.Injection
         public InjectionResults(
             IReadOnlyCollection<InjectionError> errors,
             IReadOnlyCollection<BindingNode> unusedBindingNodes,
-            IReadOnlyCollection<(string path, Object instance)> createdProxyAssets,
-            int globalRegistrationCount,
-            int proxySwapTargetsCount,
             int injectedFieldCount,
             int injectedPropertyCount,
             int injectedMethodCount,
@@ -34,9 +27,6 @@ namespace Plugins.Saneject.Editor.Data.Injection
         {
             this.errors.AddRange(errors);
             this.unusedBindingNodes.AddRange(unusedBindingNodes);
-            this.createdProxyAssets.AddRange(createdProxyAssets);
-            GlobalRegistrationCount = globalRegistrationCount;
-            ProxySwapTargetsCount = proxySwapTargetsCount;
             InjectedFieldCount = injectedFieldCount;
             InjectedPropertyCount = injectedPropertyCount;
             InjectedMethodCount = injectedMethodCount;
@@ -45,10 +35,7 @@ namespace Plugins.Saneject.Editor.Data.Injection
 
         public IReadOnlyCollection<InjectionError> Errors => errors;
         public IReadOnlyCollection<BindingNode> UnusedBindingNodes => unusedBindingNodes;
-        public IReadOnlyCollection<(string path, Object instance)> CreatedProxyAssets => createdProxyAssets;
 
-        public int GlobalRegistrationCount { get; private set; }
-        public int ProxySwapTargetsCount { get; private set; }
         public int InjectedFieldCount { get; private set; }
         public int InjectedPropertyCount { get; private set; }
         public int InjectedMethodCount { get; private set; }
@@ -58,9 +45,6 @@ namespace Plugins.Saneject.Editor.Data.Injection
         {
             errors.AddRange(results.Errors);
             unusedBindingNodes.AddRange(results.UnusedBindingNodes);
-            createdProxyAssets.AddRange(results.CreatedProxyAssets);
-            GlobalRegistrationCount += results.GlobalRegistrationCount;
-            ProxySwapTargetsCount += results.ProxySwapTargetsCount;
             InjectedFieldCount += results.InjectedFieldCount;
             InjectedPropertyCount += results.InjectedPropertyCount;
             InjectedMethodCount += results.InjectedMethodCount;
@@ -77,4 +61,4 @@ namespace Plugins.Saneject.Editor.Data.Injection
                 : InjectionStatus.Success;
         }
     }
-} 
+}

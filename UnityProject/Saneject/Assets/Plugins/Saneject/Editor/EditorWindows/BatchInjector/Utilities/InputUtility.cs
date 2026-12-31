@@ -51,7 +51,10 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Utilities
 
             void SelectAll()
             {
-                ReorderableList list = tab == WindowTab.Scenes ? sceneList : prefabList;
+                ReorderableList list = tab == WindowTab.Scenes
+                    ? sceneList
+                    : prefabList;
+
                 list.GrabKeyboardFocus();
                 list.SelectRange(0, list.count - 1);
                 repaint.Invoke();
@@ -59,7 +62,10 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Utilities
 
             void ClearSelection()
             {
-                ReorderableList list = tab == WindowTab.Scenes ? sceneList : prefabList;
+                ReorderableList list = tab == WindowTab.Scenes
+                    ? sceneList
+                    : prefabList;
+
                 list.ClearSelection();
                 repaint.Invoke();
             }

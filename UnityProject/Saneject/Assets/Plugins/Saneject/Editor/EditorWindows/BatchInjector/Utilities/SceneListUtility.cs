@@ -27,24 +27,36 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Utilities
 
         public static void AddAllProjectScenes(BatchInjectorData batchInjectorData)
         {
-            string[] guids = AssetDatabase.FindAssets("t:Scene", new[]
-            {
-                "Assets"
-            });
+            string[] guids = AssetDatabase.FindAssets
+            (
+                "t:Scene",
+                new[]
+                {
+                    "Assets"
+                }
+            );
 
             string[] newGuids = batchInjectorData.SceneList.FindGuidsNotInList(guids).ToArray();
 
             if (newGuids.Length == 0)
             {
-                EditorUtility.DisplayDialog("Batch Injector",
-                    "All scenes are already added.", "OK");
+                EditorUtility.DisplayDialog
+                (
+                    "Batch Injector",
+                    "All scenes are already added.",
+                    "OK"
+                );
 
                 return;
             }
 
-            if (EditorUtility.DisplayDialog("Batch Injector",
+            if (EditorUtility.DisplayDialog
+                (
+                    "Batch Injector",
                     $"Do you want to add {newGuids.Length} scene{(newGuids.Length == 1 ? "" : "s")} to the Batch Injector?",
-                    "Yes", "No"))
+                    "Yes",
+                    "No"
+                ))
             {
                 foreach (string guid in newGuids)
                     batchInjectorData.SceneList.TryAddAssetByGuid<SceneAssetData>(guid);
@@ -56,7 +68,13 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Utilities
 
         public static void ClearScenes(BatchInjectorData batchInjectorData)
         {
-            if (!EditorUtility.DisplayDialog("Batch Injector", "Remove all scenes from list?", "Yes", "Cancel"))
+            if (!EditorUtility.DisplayDialog
+                (
+                    "Batch Injector",
+                    "Remove all scenes from list?",
+                    "Yes",
+                    "Cancel"
+                ))
                 return;
 
             batchInjectorData.SceneList.Clear();

@@ -18,7 +18,7 @@ namespace Plugins.Saneject.Editor.Inspectors.Models
     public sealed class PropertyModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="PropertyModel"/> class.
+        /// Initializes a new instance of the <see cref="PropertyModel" /> class.
         /// </summary>
         /// <param name="root">The root <see cref="SerializedObject" /> used to find top-level properties.</param>
         /// <param name="field">The FieldInfo representing the property.</param>

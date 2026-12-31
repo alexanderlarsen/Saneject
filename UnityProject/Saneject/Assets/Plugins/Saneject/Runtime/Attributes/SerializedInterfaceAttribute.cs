@@ -7,7 +7,7 @@ namespace Plugins.Saneject.Runtime.Attributes
     /// </summary>
     /// <remarks>
     /// Apply this attribute to interface fields, interface arrays, interface lists, or auto-properties via <c>[field: SerializeInterface]</c>.
-    /// Saneject generates hidden <see cref="UnityEngine.Object"/> backing members plus serialization sync code so Unity can display and persist
+    /// Saneject generates hidden <see cref="UnityEngine.Object" /> backing members plus serialization sync code so Unity can display and persist
     /// interface references in scenes and prefabs.
     /// </remarks>
     [AttributeUsage(AttributeTargets.Field)]

@@ -90,26 +90,6 @@ namespace Tests.Saneject.Editor.Binding.Equality
         }
 
         [Test]
-        public void BindingNode_SameScope_TConcrete_ComponentAndGlobal_IsNotEqual()
-        {
-            // Set up scene
-            TestScene scene = TestScene.Create(roots: 1, width: 1, depth: 1);
-            TestScope scope = scene.Add<TestScope>("Root 1");
-
-            // Bind
-            scope.BindComponent<ComponentDependency>().FromSelf();
-            scope.BindGlobal<ComponentDependency>().FromSelf();
-
-            // Build graph and fetch binding nodes
-            ScopeNode scopeNode = CreateScopeNode(scene, "Root 1");
-            BindingNode componentBinding = scopeNode.BindingNodes[0];
-            BindingNode globalBinding = scopeNode.BindingNodes[1];
-
-            // Assert
-            Assert.That(componentBinding, Is.Not.EqualTo(globalBinding));
-        }
-
-        [Test]
         public void BindingNode_DifferentScopes_TConcrete_IsNotEqual()
         {
             // Set up scene

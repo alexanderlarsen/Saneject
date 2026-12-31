@@ -25,6 +25,7 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
         {
             fullPath = Path.GetFullPath(Path.Combine(Application.dataPath, "../ProjectSettings/Saneject/BatchInjectorData.json"));
             hadOriginalFile = File.Exists(fullPath);
+
             originalContents = hadOriginalFile
                 ? File.ReadAllText(fullPath)
                 : null;

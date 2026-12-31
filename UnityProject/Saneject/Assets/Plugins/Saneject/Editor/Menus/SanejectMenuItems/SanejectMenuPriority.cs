@@ -55,13 +55,6 @@ namespace Plugins.Saneject.Editor.Menus.SanejectMenuItems
             public const int InHierarchy = Base + 2;
         }
 
-        public static class RuntimeProxy
-        {
-            public const int Base = Root + 300;
-            public const int GenerateMissingProxyScripts = Base + 1;
-            public const int CleanUpUnusedScriptsAndAssets = Base + 2;
-        }
-
         public static class EditorWindows
         {
             public const int Base = Root + 400;

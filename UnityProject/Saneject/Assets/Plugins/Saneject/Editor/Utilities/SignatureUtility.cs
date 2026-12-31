@@ -6,7 +6,6 @@ using Plugins.Saneject.Editor.Data.Graph.Nodes;
 using Plugins.Saneject.Runtime.Bindings;
 using Plugins.Saneject.Runtime.Bindings.Asset;
 using Plugins.Saneject.Runtime.Bindings.Component;
-using Plugins.Saneject.Runtime.Proxy;
 using Component = UnityEngine.Component;
 using Object = UnityEngine.Object;
 
@@ -20,13 +19,15 @@ namespace Plugins.Saneject.Editor.Utilities
             StringBuilder sb = new();
             sb.Append("[Binding: ");
 
-            sb.Append(binding switch
-            {
-                GlobalComponentBindingNode => "BindGlobal",
-                AssetBindingNode => "BindAsset",
-                ComponentBindingNode => "BindComponent",
-                _ => throw new ArgumentOutOfRangeException(nameof(binding), binding, null)
-            });
+            sb.Append
+            (
+                binding switch
+                {
+                    AssetBindingNode => "BindAsset",
+                    ComponentBindingNode => "BindComponent",
+                    _ => throw new ArgumentOutOfRangeException(nameof(binding), binding, null)
+                }
+            );
 
             if (binding.IsCollectionBinding)
                 sb.Append("s");
@@ -55,22 +56,6 @@ namespace Plugins.Saneject.Editor.Utilities
             {
                 case ComponentBindingNode componentBinding:
                 {
-                    if (componentBinding.RuntimeProxyConfig != null)
-                    {
-                        sb.Append(".FromRuntimeProxy()");
-
-                        sb.Append(componentBinding.RuntimeProxyConfig.ResolveMethod switch
-                        {
-                            RuntimeProxyResolveMethod.FromGlobalScope => ".FromGlobalScope()",
-                            RuntimeProxyResolveMethod.FromAnywhereInLoadedScenes => ".FromAnywhereInLoadedScenes()",
-                            RuntimeProxyResolveMethod.FromComponentOnPrefab => ".FromComponentOnPrefab()",
-                            RuntimeProxyResolveMethod.FromNewComponentOnNewGameObject => ".FromNewComponentOnNewGameObject()",
-                            _ => ""
-                        });
-
-                        break;
-                    }
-
                     if (componentBinding.SearchOrigin == SearchOrigin.Scene && componentBinding.SearchDirection == SearchDirection.Anywhere)
                     {
                         sb.Append(".FromAnywhere()");
@@ -79,18 +64,21 @@ namespace Plugins.Saneject.Editor.Utilities
 
                     if (componentBinding.SearchOrigin == SearchOrigin.CustomTargetTransform)
                     {
-                        sb.Append(componentBinding.SearchDirection switch
-                        {
-                            SearchDirection.Self => $".From({componentBinding.CustomTargetTransform.name})",
-                            SearchDirection.Parent => $".FromParentOf({componentBinding.CustomTargetTransform.name})",
-                            SearchDirection.Ancestors => $".FromAncestorOf({componentBinding.CustomTargetTransform.name})",
-                            SearchDirection.FirstChild => $".FromFirstChildOf({componentBinding.CustomTargetTransform.name})",
-                            SearchDirection.LastChild => $".FromLastChildOf({componentBinding.CustomTargetTransform.name})",
-                            SearchDirection.ChildAtIndex => $".FromChildWithIndexOf({componentBinding.CustomTargetTransform.name}, {componentBinding.ChildIndexForSearch})",
-                            SearchDirection.Descendants => $".FromDescendantOf({componentBinding.CustomTargetTransform.name})",
-                            SearchDirection.Siblings => $".FromSiblingOf({componentBinding.CustomTargetTransform.name})",
-                            _ => ""
-                        });
+                        sb.Append
+                        (
+                            componentBinding.SearchDirection switch
+                            {
+                                SearchDirection.Self => $".From({componentBinding.CustomTargetTransform.name})",
+                                SearchDirection.Parent => $".FromParentOf({componentBinding.CustomTargetTransform.name})",
+                                SearchDirection.Ancestors => $".FromAncestorOf({componentBinding.CustomTargetTransform.name})",
+                                SearchDirection.FirstChild => $".FromFirstChildOf({componentBinding.CustomTargetTransform.name})",
+                                SearchDirection.LastChild => $".FromLastChildOf({componentBinding.CustomTargetTransform.name})",
+                                SearchDirection.ChildAtIndex => $".FromChildWithIndexOf({componentBinding.CustomTargetTransform.name}, {componentBinding.ChildIndexForSearch})",
+                                SearchDirection.Descendants => $".FromDescendantOf({componentBinding.CustomTargetTransform.name})",
+                                SearchDirection.Siblings => $".FromSiblingOf({componentBinding.CustomTargetTransform.name})",
+                                _ => ""
+                            }
+                        );
 
                         break;
                     }
@@ -98,26 +86,32 @@ namespace Plugins.Saneject.Editor.Utilities
                     if (!componentBinding.LocatorStrategySpecified)
                         break;
 
-                    sb.Append(componentBinding.SearchOrigin switch
-                    {
-                        SearchOrigin.Scope => ".From",
-                        SearchOrigin.Root => ".FromRoot",
-                        SearchOrigin.InjectionTarget => ".FromTarget",
-                        _ => ""
-                    });
+                    sb.Append
+                    (
+                        componentBinding.SearchOrigin switch
+                        {
+                            SearchOrigin.Scope => ".From",
+                            SearchOrigin.Root => ".FromRoot",
+                            SearchOrigin.InjectionTarget => ".FromTarget",
+                            _ => ""
+                        }
+                    );
 
-                    sb.Append(componentBinding.SearchDirection switch
-                    {
-                        SearchDirection.Self => "Self()",
-                        SearchDirection.Parent => "Parent()",
-                        SearchDirection.Ancestors => "Ancestors()",
-                        SearchDirection.FirstChild => "FirstChild()",
-                        SearchDirection.LastChild => "LastChild()",
-                        SearchDirection.ChildAtIndex => $"ChildAtIndex({componentBinding.ChildIndexForSearch})",
-                        SearchDirection.Descendants => "Descendants()",
-                        SearchDirection.Siblings => "Siblings()",
-                        _ => ""
-                    });
+                    sb.Append
+                    (
+                        componentBinding.SearchDirection switch
+                        {
+                            SearchDirection.Self => "Self()",
+                            SearchDirection.Parent => "Parent()",
+                            SearchDirection.Ancestors => "Ancestors()",
+                            SearchDirection.FirstChild => "FirstChild()",
+                            SearchDirection.LastChild => "LastChild()",
+                            SearchDirection.ChildAtIndex => $"ChildAtIndex({componentBinding.ChildIndexForSearch})",
+                            SearchDirection.Descendants => "Descendants()",
+                            SearchDirection.Siblings => "Siblings()",
+                            _ => ""
+                        }
+                    );
 
                     break;
                 }
@@ -127,15 +121,18 @@ namespace Plugins.Saneject.Editor.Utilities
                     if (!assetBinding.LocatorStrategySpecified)
                         break;
 
-                    sb.Append(assetBinding.AssetLoadType switch
-                    {
-                        AssetLoadType.Resources => $".FromResources(\"{assetBinding.Path}\")",
-                        AssetLoadType.ResourcesAll => $".FromResourcesAll(\"{assetBinding.Path}\")",
-                        AssetLoadType.AssetLoad => $".FromAssetLoad(\"{assetBinding.Path}\")",
-                        AssetLoadType.Folder => $".FromFolder(\"{assetBinding.Path}\")",
-                        AssetLoadType.Instance => $".FromInstance(instance: {assetBinding.ResolveFromInstances.FirstOrDefault()?.GetType().Name ?? "null"})",
-                        _ => throw new ArgumentOutOfRangeException()
-                    });
+                    sb.Append
+                    (
+                        assetBinding.AssetLoadType switch
+                        {
+                            AssetLoadType.Resources => $".FromResources(\"{assetBinding.Path}\")",
+                            AssetLoadType.ResourcesAll => $".FromResourcesAll(\"{assetBinding.Path}\")",
+                            AssetLoadType.AssetLoad => $".FromAssetLoad(\"{assetBinding.Path}\")",
+                            AssetLoadType.Folder => $".FromFolder(\"{assetBinding.Path}\")",
+                            AssetLoadType.Instance => $".FromInstance(instance: {assetBinding.ResolveFromInstances.FirstOrDefault()?.GetType().Name ?? "null"})",
+                            _ => throw new ArgumentOutOfRangeException()
+                        }
+                    );
 
                     break;
                 }
@@ -204,7 +201,14 @@ namespace Plugins.Saneject.Editor.Utilities
         {
             StringBuilder sb = new();
             sb.Append("[");
-            sb.Append(fieldNode.IsPropertyBackingField ? "Property" : "Field");
+
+            sb.Append
+            (
+                fieldNode.IsPropertyBackingField
+                    ? "Property"
+                    : "Field"
+            );
+
             sb.Append($": {fieldNode.DisplayPath}");
 
             if (!string.IsNullOrWhiteSpace(fieldNode.InjectId))

@@ -46,7 +46,9 @@ namespace Plugins.Saneject.Editor.Utilities
         /// </summary>
         private static string GetTransformPath(Transform transform)
         {
-            return !transform.parent ? transform.name : $"{GetTransformPath(transform.parent)}/{transform.name}";
+            return !transform.parent
+                ? transform.name
+                : $"{GetTransformPath(transform.parent)}/{transform.name}";
         }
     }
 }

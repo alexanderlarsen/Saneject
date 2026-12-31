@@ -37,13 +37,18 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 // Assert
                 Assert.That(batchInjectorData.IsDirty, Is.True);
                 Assert.That(batchInjectorData.PrefabList.TotalCount, Is.EqualTo(2));
-                CollectionAssert.AreEqual(new[]
-                {
-                    prefabTwo.AssetPath,
-                    prefabTen.AssetPath
-                }, Enumerable.Range(0, batchInjectorData.PrefabList.TotalCount)
-                    .Select(index => batchInjectorData.PrefabList.GetElementAt(index).GetAssetPath())
-                    .ToArray());
+
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        prefabTwo.AssetPath,
+                        prefabTen.AssetPath
+                    },
+                    Enumerable.Range(0, batchInjectorData.PrefabList.TotalCount)
+                        .Select(index => batchInjectorData.PrefabList.GetElementAt(index).GetAssetPath())
+                        .ToArray()
+                );
             }
             finally
             {
@@ -76,13 +81,18 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 // Assert
                 Assert.That(batchInjectorData.IsDirty, Is.True);
                 Assert.That(batchInjectorData.PrefabList.TotalCount, Is.EqualTo(1));
-                CollectionAssert.AreEqual(new[]
-                {
-                    prefab.AssetPath
-                }, new[]
-                {
-                    batchInjectorData.PrefabList.GetElementAt(0).GetAssetPath()
-                });
+
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        prefab.AssetPath
+                    },
+                    new[]
+                    {
+                        batchInjectorData.PrefabList.GetElementAt(0).GetAssetPath()
+                    }
+                );
             }
             finally
             {

@@ -13,7 +13,7 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         private readonly ComponentBinding binding;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComponentFilterBuilder{TComponent}"/> class.
+        /// Initializes a new instance of the <see cref="ComponentFilterBuilder{TComponent}" /> class.
         /// </summary>
         /// <param name="binding">The component binding to configure.</param>
         public ComponentFilterBuilder(ComponentBinding binding)
@@ -30,12 +30,14 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> Where(Func<TComponent, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.Where,
                     o => o is TComponent t && predicate(t)
-                ));
+                )
+            );
 
             return this;
         }
@@ -47,12 +49,14 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> WhereComponent(Func<UnityEngine.Component, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereComponent,
                     t => t is UnityEngine.Component c && c && predicate(c)
-                ));
+                )
+            );
 
             return this;
         }
@@ -64,12 +68,14 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> WhereTransform(Func<Transform, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereTransform,
                     t => t is UnityEngine.Component c && c && predicate(c.transform)
-                ));
+                )
+            );
 
             return this;
         }
@@ -81,12 +87,14 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> WhereGameObject(Func<GameObject, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereGameObject,
                     o => o is UnityEngine.Component c && c && predicate(c.gameObject)
-                ));
+                )
+            );
 
             return this;
         }
@@ -102,12 +110,14 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> WhereParent(Func<Transform, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereParent,
                     t => t is UnityEngine.Component c && c && predicate(c.transform.parent)
-                ));
+                )
+            );
 
             return this;
         }
@@ -125,7 +135,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
             bool includeSelf = false,
             int maxDepth = int.MaxValue)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereAnyAncestor,
@@ -134,7 +145,10 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
                         if (o is not UnityEngine.Component c || !c)
                             return false;
 
-                        Transform cur = includeSelf ? c.transform : c.transform.parent;
+                        Transform cur = includeSelf
+                            ? c.transform
+                            : c.transform.parent;
+
                         int depth = 0;
 
                         while (cur && depth++ < maxDepth)
@@ -147,7 +161,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
 
                         return false;
                     }
-                ));
+                )
+            );
 
             return this;
         }
@@ -159,12 +174,14 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> WhereRoot(Func<Transform, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereRoot,
                     t => t is UnityEngine.Component c && c && c.transform.root && predicate(c.transform.root)
-                ));
+                )
+            );
 
             return this;
         }
@@ -180,7 +197,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> WhereAnyChild(Func<Transform, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereAnyChild,
@@ -197,7 +215,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
 
                         return false;
                     }
-                ));
+                )
+            );
 
             return this;
         }
@@ -212,7 +231,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
             int index,
             Func<Transform, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereChildAt,
@@ -229,7 +249,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
                         Transform ch = tr.GetChild(index);
                         return ch && predicate(ch);
                     }
-                ));
+                )
+            );
 
             return this;
         }
@@ -241,7 +262,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> WhereFirstChild(Func<Transform, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereFirstChild,
@@ -250,7 +272,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
                         c &&
                         c.transform.childCount > 0 &&
                         predicate(c.transform.GetChild(0))
-                ));
+                )
+            );
 
             return this;
         }
@@ -262,7 +285,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> WhereLastChild(Func<Transform, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereLastChild,
@@ -279,7 +303,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
                         Transform ch = tr.GetChild(tr.childCount - 1);
                         return ch && predicate(ch);
                     }
-                ));
+                )
+            );
 
             return this;
         }
@@ -295,7 +320,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
             Func<Transform, bool> predicate,
             bool includeSelf = false)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereAnyDescendant,
@@ -326,7 +352,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
 
                         return false;
                     }
-                ));
+                )
+            );
 
             return this;
         }
@@ -338,7 +365,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
         /// <returns>The builder instance for fluent chaining.</returns>
         public ComponentFilterBuilder<TComponent> WhereAnySibling(Func<Transform, bool> predicate)
         {
-            binding.DependencyFilters.Add(
+            binding.DependencyFilters.Add
+            (
                 new ComponentFilter
                 (
                     ComponentFilterType.WhereAnySibling,
@@ -366,7 +394,8 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
 
                         return false;
                     }
-                ));
+                )
+            );
 
             return this;
         }

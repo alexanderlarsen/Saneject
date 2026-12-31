@@ -16,7 +16,7 @@ namespace Plugins.Saneject.Editor.Extensions
             string goPath = GetHierarchyPath(componentNode.TransformNode);
             string componentName = componentNode.Component.GetType().Name;
             return $"{goPath}/{componentName}/{pathFromComponent}";
-        } 
+        }
 
         public static string StripPropertyBackingFieldSyntax(this string pathFromComponent)
         {

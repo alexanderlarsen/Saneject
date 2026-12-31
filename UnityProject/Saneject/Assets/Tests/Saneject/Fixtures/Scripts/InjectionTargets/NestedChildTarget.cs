@@ -16,6 +16,7 @@ namespace Tests.Saneject.Fixtures.Scripts.InjectionTargets
         public AssetDependency NestedPropertyDependency { get; private set; }
 
         public NestedDeepTarget deepNested = new();
+
         public AssetDependency NestedMethodAssetDependency { get; private set; }
         public List<ComponentDependency> NestedMethodComponentDependencies { get; private set; }
         public IDependency NestedMethodInterfaceDependency { get; private set; }
@@ -26,9 +27,9 @@ namespace Tests.Saneject.Fixtures.Scripts.InjectionTargets
             List<ComponentDependency> nestedComponentDependencies,
             IDependency nestedInterfaceDependency)
         {
-            this.NestedMethodAssetDependency = nestedAssetDependency;
-            this.NestedMethodComponentDependencies = nestedComponentDependencies;
-            this.NestedMethodInterfaceDependency = nestedInterfaceDependency;
+            NestedMethodAssetDependency = nestedAssetDependency;
+            NestedMethodComponentDependencies = nestedComponentDependencies;
+            NestedMethodInterfaceDependency = nestedInterfaceDependency;
         }
     }
 }

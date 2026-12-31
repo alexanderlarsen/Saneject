@@ -18,12 +18,6 @@ namespace Plugins.Saneject.Editor.Core
             InjectionContext context,
             InjectionProgressTracker progressTracker)
         {
-            ResolveGlobals
-            (
-                context,
-                progressTracker
-            );
-
             ResolveFields
             (
                 context,
@@ -35,70 +29,6 @@ namespace Plugins.Saneject.Editor.Core
                 context,
                 progressTracker
             );
-        }
-
-        private static void ResolveGlobals(
-            InjectionContext context,
-            InjectionProgressTracker progressTracker)
-        {
-            List<GlobalComponentBindingNode> globalBindings = context
-                .ValidBindingNodes
-                .OfType<GlobalComponentBindingNode>()
-                .ToList();
-
-            progressTracker.BeginSegment(stepCount: globalBindings.Count);
-            Dictionary<ScopeNode, HashSet<object>> globalMap = new();
-
-            foreach (GlobalComponentBindingNode binding in globalBindings)
-            {
-                progressTracker.UpdateInfoText($"Resolving global dependency: {binding.ScopeNode.ScopeType.Name}.{binding.ConcreteType}");
-
-                Locator.LocateDependencyCandidates
-                (
-                    context,
-                    binding,
-                    injectionTargetNode: binding.ScopeNode.TransformNode,
-                    out Object[] candidates,
-                    out HashSet<Type> rejectedTypes
-                );
-
-                if (candidates is not { Length: > 0 })
-                    context.RegisterError
-                    (
-                        new MissingGlobalDependencyError
-                        (
-                            binding,
-                            rejectedTypes
-                        )
-                    );
-
-                if (!globalMap.TryGetValue
-                    (
-                        binding.ScopeNode,
-                        out HashSet<object> dependencySet
-                    ))
-                {
-                    dependencySet = new HashSet<object>();
-
-                    globalMap.Add
-                    (
-                        binding.ScopeNode,
-                        dependencySet
-                    );
-                }
-
-                object resolved = candidates.FirstOrDefault();
-                dependencySet.Add(resolved);
-                context.RegisterUsedBinding(binding);
-                progressTracker.NextStep();
-            }
-
-            foreach ((ScopeNode scopeNode, HashSet<object> dependencies) in globalMap)
-                context.RegisterGlobalDependencies
-                (
-                    scopeNode,
-                    dependencies
-                );
         }
 
         private static void ResolveFields(
@@ -298,7 +228,6 @@ namespace Plugins.Saneject.Editor.Core
             while (currentScope != null)
             {
                 IEnumerable<BindingNode> bindings = currentScope.BindingNodes
-                    .Where(b => b is not GlobalComponentBindingNode)
                     .Where(MatchesRequestedType)
                     .Where(MatchesIsCollection)
                     .Where(MatchesTargetTypeQualifiers)

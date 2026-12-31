@@ -75,17 +75,25 @@ namespace Tests.Saneject.Editor.SerializeInterface
                 Assert.That(secondDependency, Is.Not.Null);
                 Assert.That(singleBackingField, Is.EqualTo(singleDependency));
 
-                CollectionAssert.AreEqual(new Object[]
-                {
-                    firstDependency,
-                    secondDependency
-                }, arrayBackingField);
+                CollectionAssert.AreEqual
+                (
+                    new Object[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    },
+                    arrayBackingField
+                );
 
-                CollectionAssert.AreEqual(new Object[]
-                {
-                    firstDependency,
-                    secondDependency
-                }, listBackingField);
+                CollectionAssert.AreEqual
+                (
+                    new Object[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    },
+                    listBackingField
+                );
             }
             finally
             {
@@ -131,17 +139,25 @@ namespace Tests.Saneject.Editor.SerializeInterface
 
                 singleBackingFieldInfo.SetValue(singleTarget, singleDependency);
 
-                arrayBackingFieldInfo.SetValue(multiTarget, new Object[]
-                {
-                    firstDependency,
-                    secondDependency
-                });
+                arrayBackingFieldInfo.SetValue
+                (
+                    multiTarget,
+                    new Object[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    }
+                );
 
-                listBackingFieldInfo.SetValue(multiTarget, new List<Object>
-                {
-                    firstDependency,
-                    secondDependency
-                });
+                listBackingFieldInfo.SetValue
+                (
+                    multiTarget,
+                    new List<Object>
+                    {
+                        firstDependency,
+                        secondDependency
+                    }
+                );
 
                 // Deserialize
                 singleTarget.OnAfterDeserialize();
@@ -153,17 +169,25 @@ namespace Tests.Saneject.Editor.SerializeInterface
                 Assert.That(secondDependency, Is.Not.Null);
                 Assert.That(singleTarget.dependency, Is.EqualTo(singleDependency));
 
-                CollectionAssert.AreEqual(new IDependency[]
-                {
-                    firstDependency,
-                    secondDependency
-                }, multiTarget.array);
+                CollectionAssert.AreEqual
+                (
+                    new IDependency[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    },
+                    multiTarget.array
+                );
 
-                CollectionAssert.AreEqual(new IDependency[]
-                {
-                    firstDependency,
-                    secondDependency
-                }, multiTarget.list);
+                CollectionAssert.AreEqual
+                (
+                    new IDependency[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    },
+                    multiTarget.list
+                );
             }
             finally
             {
@@ -217,23 +241,31 @@ namespace Tests.Saneject.Editor.SerializeInterface
 
                 singleSetter.Invoke(singleTarget, new object[] { singleDependency });
 
-                arraySetter.Invoke(multiTarget, new object[]
-                {
-                    new IDependency[]
+                arraySetter.Invoke
+                (
+                    multiTarget,
+                    new object[]
                     {
-                        firstDependency,
-                        secondDependency
+                        new IDependency[]
+                        {
+                            firstDependency,
+                            secondDependency
+                        }
                     }
-                });
+                );
 
-                listSetter.Invoke(multiTarget, new object[]
-                {
-                    new List<IDependency>
+                listSetter.Invoke
+                (
+                    multiTarget,
+                    new object[]
                     {
-                        firstDependency,
-                        secondDependency
+                        new List<IDependency>
+                        {
+                            firstDependency,
+                            secondDependency
+                        }
                     }
-                });
+                );
 
                 // Serialize
                 singleTarget.OnBeforeSerialize();
@@ -258,17 +290,25 @@ namespace Tests.Saneject.Editor.SerializeInterface
                 Assert.That(secondDependency, Is.Not.Null);
                 Assert.That(singleBackingField, Is.EqualTo(singleDependency));
 
-                CollectionAssert.AreEqual(new Object[]
-                {
-                    firstDependency,
-                    secondDependency
-                }, arrayBackingField);
+                CollectionAssert.AreEqual
+                (
+                    new Object[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    },
+                    arrayBackingField
+                );
 
-                CollectionAssert.AreEqual(new Object[]
-                {
-                    firstDependency,
-                    secondDependency
-                }, listBackingField);
+                CollectionAssert.AreEqual
+                (
+                    new Object[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    },
+                    listBackingField
+                );
             }
             finally
             {
@@ -314,17 +354,25 @@ namespace Tests.Saneject.Editor.SerializeInterface
 
                 singleBackingFieldInfo.SetValue(singleTarget, singleDependency);
 
-                arrayBackingFieldInfo.SetValue(multiTarget, new Object[]
-                {
-                    firstDependency,
-                    secondDependency
-                });
+                arrayBackingFieldInfo.SetValue
+                (
+                    multiTarget,
+                    new Object[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    }
+                );
 
-                listBackingFieldInfo.SetValue(multiTarget, new List<Object>
-                {
-                    firstDependency,
-                    secondDependency
-                });
+                listBackingFieldInfo.SetValue
+                (
+                    multiTarget,
+                    new List<Object>
+                    {
+                        firstDependency,
+                        secondDependency
+                    }
+                );
 
                 // Deserialize
                 singleTarget.OnAfterDeserialize();
@@ -336,17 +384,25 @@ namespace Tests.Saneject.Editor.SerializeInterface
                 Assert.That(secondDependency, Is.Not.Null);
                 Assert.That(singleTarget.Dependency, Is.EqualTo(singleDependency));
 
-                CollectionAssert.AreEqual(new IDependency[]
-                {
-                    firstDependency,
-                    secondDependency
-                }, multiTarget.Array);
+                CollectionAssert.AreEqual
+                (
+                    new IDependency[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    },
+                    multiTarget.Array
+                );
 
-                CollectionAssert.AreEqual(new IDependency[]
-                {
-                    firstDependency,
-                    secondDependency
-                }, multiTarget.List);
+                CollectionAssert.AreEqual
+                (
+                    new IDependency[]
+                    {
+                        firstDependency,
+                        secondDependency
+                    },
+                    multiTarget.List
+                );
             }
             finally
             {

@@ -38,10 +38,14 @@ namespace Plugins.Saneject.Editor.EditorWindows.BatchInjector.Utilities
 
         public static void AddAllProjectPrefabs(BatchInjectorData batchInjectorData)
         {
-            string[] guids = AssetDatabase.FindAssets("t:Prefab", new[]
-            {
-                "Assets"
-            });
+            string[] guids = AssetDatabase.FindAssets
+            (
+                "t:Prefab",
+                new[]
+                {
+                    "Assets"
+                }
+            );
 
             string[] newGuids = batchInjectorData.PrefabList.FindGuidsNotInList(guids).ToArray();
 

@@ -22,13 +22,15 @@ namespace Plugins.Saneject.Editor.Data.Graph.Nodes
 
             BindingNodes = scope
                 .CollectBindings()
-                .Select(binding => binding switch
-                {
-                    GlobalComponentBinding globalComponentBinding => new GlobalComponentBindingNode(globalComponentBinding, this),
-                    ComponentBinding componentBinding => new ComponentBindingNode(componentBinding, this),
-                    AssetBinding assetBinding => new AssetBindingNode(assetBinding, this) as BindingNode,
-                    _ => throw new ArgumentOutOfRangeException(nameof(binding), binding, null)
-                })
+                .Select
+                (
+                    binding => binding switch
+                    {
+                        ComponentBinding componentBinding => new ComponentBindingNode(componentBinding, this),
+                        AssetBinding assetBinding => new AssetBindingNode(assetBinding, this) as BindingNode,
+                        _ => throw new ArgumentOutOfRangeException(nameof(binding), binding, null)
+                    }
+                )
                 .ToList();
 
             Scope = scope;

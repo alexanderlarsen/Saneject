@@ -43,12 +43,16 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 SortingUtility.SortList(list, SortMode.NameAtoZ);
 
                 // Assert
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Prefab 1",
-                    "Prefab 2",
-                    "Prefab 10"
-                }, list.Select(asset => asset.GetAssetName()).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Prefab 1",
+                        "Prefab 2",
+                        "Prefab 10"
+                    },
+                    list.Select(asset => asset.GetAssetName()).ToArray()
+                );
             }
             finally
             {
@@ -82,11 +86,15 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 SortingUtility.SortList(list, SortMode.PathZtoA);
 
                 // Assert
-                CollectionAssert.AreEqual(new[]
-                {
-                    prefabB.AssetPath,
-                    prefabA.AssetPath
-                }, list.Select(asset => asset.GetAssetPath()).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        prefabB.AssetPath,
+                        prefabA.AssetPath
+                    },
+                    list.Select(asset => asset.GetAssetPath()).ToArray()
+                );
             }
             finally
             {
@@ -117,6 +125,7 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 assetTen.Enabled = true;
                 assetTwo.Enabled = true;
                 assetOne.Enabled = false;
+
                 List<AssetData> list = new()
                 {
                     assetTen,
@@ -127,12 +136,16 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 SortingUtility.SortList(list, SortMode.EnabledToDisabled);
 
                 // Assert
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Prefab 2",
-                    "Prefab 10",
-                    "Prefab 1"
-                }, list.Select(asset => asset.GetAssetName()).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Prefab 2",
+                        "Prefab 10",
+                        "Prefab 1"
+                    },
+                    list.Select(asset => asset.GetAssetName()).ToArray()
+                );
             }
             finally
             {
@@ -165,6 +178,7 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 assetTen.Enabled = true;
                 assetTwo.Enabled = false;
                 assetOne.Enabled = false;
+
                 List<AssetData> list = new()
                 {
                     assetTen,
@@ -175,12 +189,16 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 SortingUtility.SortList(list, SortMode.DisabledToEnabled);
 
                 // Assert
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Prefab 1",
-                    "Prefab 2",
-                    "Prefab 10"
-                }, list.Select(asset => asset.GetAssetName()).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Prefab 1",
+                        "Prefab 2",
+                        "Prefab 10"
+                    },
+                    list.Select(asset => asset.GetAssetName()).ToArray()
+                );
             }
             finally
             {
@@ -221,6 +239,7 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 warningTwoAsset.Status = InjectionStatus.Warning;
                 successAsset.Status = InjectionStatus.Success;
                 unknownAsset.Status = InjectionStatus.Unknown;
+
                 List<AssetData> list = new()
                 {
                     successAsset,
@@ -233,14 +252,18 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 SortingUtility.SortList(list, SortMode.StatusErrorToSuccess);
 
                 // Assert
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Prefab Error",
-                    "Prefab 2",
-                    "Prefab 10",
-                    "Prefab Success",
-                    "Prefab Unknown"
-                }, list.Select(asset => asset.GetAssetName()).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Prefab Error",
+                        "Prefab 2",
+                        "Prefab 10",
+                        "Prefab Success",
+                        "Prefab Unknown"
+                    },
+                    list.Select(asset => asset.GetAssetName()).ToArray()
+                );
             }
             finally
             {
@@ -281,12 +304,16 @@ namespace Tests.Saneject.Editor.Editor.BatchInjectorWindow
                 SortingUtility.SortList(list, SortMode.Custom);
 
                 // Assert
-                CollectionAssert.AreEqual(new[]
-                {
-                    "Prefab B",
-                    "Prefab C",
-                    "Prefab A"
-                }, list.Select(asset => asset.GetAssetName()).ToArray());
+                CollectionAssert.AreEqual
+                (
+                    new[]
+                    {
+                        "Prefab B",
+                        "Prefab C",
+                        "Prefab A"
+                    },
+                    list.Select(asset => asset.GetAssetName()).ToArray()
+                );
             }
             finally
             {

@@ -25,18 +25,23 @@ namespace Tests.Saneject.Editor.Injection
 
             // Bind
             scope.BindAsset<AssetDependency>().FromResources("AssetDependency 1");
+
             scope.BindAsset<AssetDependency>()
                 .ToID("nested-property-id", "deep-field-id", "nested-method-id")
                 .FromResources("AssetDependency 1");
+
             scope.BindComponent<ComponentDependency>()
                 .ToID("field-id", "method-id")
                 .FromSelf();
+
             scope.BindComponents<ComponentDependency>()
                 .ToID("property-id", "method-id", "nested-method-id")
                 .FromDescendants(includeSelf: true);
+
             scope.BindComponent<IDependency>()
                 .ToID("method-id", "nested-method-id")
                 .FromSelf();
+
             scope.BindComponents<IDependency>()
                 .ToID("method-id")
                 .FromDescendants(includeSelf: true);
@@ -67,18 +72,23 @@ namespace Tests.Saneject.Editor.Injection
 
             // Bind
             scope.BindAsset<AssetDependency>().FromResources("AssetDependency 1");
+
             scope.BindAsset<AssetDependency>()
                 .ToID("nested-property-id", "deep-field-id", "nested-method-id")
                 .FromResources("AssetDependency 1");
+
             scope.BindComponent<ComponentDependency>()
                 .ToID("field-id", "method-id")
                 .FromSelf();
+
             scope.BindComponents<ComponentDependency>()
                 .ToID("property-id", "method-id", "nested-method-id")
                 .FromDescendants(includeSelf: true);
+
             scope.BindComponent<IDependency>()
                 .ToID("method-id", "nested-method-id")
                 .FromSelf();
+
             scope.BindComponents<IDependency>()
                 .ToID("method-id")
                 .FromDescendants(includeSelf: true);
@@ -103,6 +113,7 @@ namespace Tests.Saneject.Editor.Injection
             // Find dependencies
             AssetDependency assetDependency = Resources.Load<AssetDependency>("AssetDependency 1");
             ComponentDependency singleDependency = scene.Add<ComponentDependency>("Root 1");
+
             ComponentDependency[] dependencies =
             {
                 singleDependency,
@@ -111,18 +122,23 @@ namespace Tests.Saneject.Editor.Injection
 
             // Bind
             scope.BindAsset<AssetDependency>().FromResources("AssetDependency 1");
+
             scope.BindAsset<AssetDependency>()
                 .ToID("nested-property-id", "deep-field-id", "nested-method-id")
                 .FromResources("AssetDependency 1");
+
             scope.BindComponent<ComponentDependency>()
                 .ToID("field-id", "method-id")
                 .FromSelf();
+
             scope.BindComponents<ComponentDependency>()
                 .ToID("property-id", "method-id", "nested-method-id")
                 .FromDescendants(includeSelf: true);
+
             scope.BindComponent<IDependency>()
                 .ToID("method-id", "nested-method-id")
                 .FromSelf();
+
             scope.BindComponents<IDependency>()
                 .ToID("method-id")
                 .FromDescendants(includeSelf: true);

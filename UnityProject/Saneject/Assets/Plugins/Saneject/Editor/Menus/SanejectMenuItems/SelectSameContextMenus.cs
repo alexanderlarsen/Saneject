@@ -8,6 +8,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 
 // ReSharper disable InconsistentNaming
+// @formatter:off
 
 namespace Plugins.Saneject.Editor.Menus.SanejectMenuItems
 {

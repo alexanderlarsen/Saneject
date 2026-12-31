@@ -19,7 +19,12 @@ namespace Plugins.Saneject.Editor.Extensions
                     .Append(count)
                     .Append(" ");
 
-            stringBuilder.Append(count == 1 ? singular : plural);
+            stringBuilder.Append
+            (
+                count == 1
+                    ? singular
+                    : plural
+            );
 
             if (!string.IsNullOrEmpty(suffix))
                 stringBuilder.Append(suffix);

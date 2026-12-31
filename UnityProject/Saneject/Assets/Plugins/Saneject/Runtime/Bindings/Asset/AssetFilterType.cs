@@ -10,6 +10,7 @@ namespace Plugins.Saneject.Runtime.Bindings.Asset
     {
         /// <summary> No filter is applied. </summary>
         None,
+
         /// <summary> A predicate filter is applied. </summary>
         Where
     }

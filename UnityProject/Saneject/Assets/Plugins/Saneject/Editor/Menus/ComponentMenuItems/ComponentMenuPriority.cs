@@ -1,9 +1,11 @@
 ﻿using System.ComponentModel;
 
+// @formatter:off
+
 namespace Plugins.Saneject.Editor.Menus.ComponentMenuItems
 {
     [EditorBrowsable(EditorBrowsableState.Never)]
-    public class ComponentMenuPriority
+    public static class ComponentMenuPriority
     {
         public const int Root = -10000;
 

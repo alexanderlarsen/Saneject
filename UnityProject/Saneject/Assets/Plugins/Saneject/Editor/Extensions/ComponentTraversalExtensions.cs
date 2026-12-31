@@ -4,7 +4,9 @@ using System.ComponentModel;
 using System.Reflection;
 using Plugins.Saneject.Editor.Data.TraversalResults;
 using Plugins.Saneject.Runtime.Attributes;
+using UnityEngine;
 using Component = UnityEngine.Component;
+using Object = UnityEngine.Object;
 
 // ReSharper disable LoopCanBePartlyConvertedToQuery
 
@@ -46,7 +48,13 @@ namespace Plugins.Saneject.Editor.Extensions
                             : $"{path}.{field.Name}";
 
                     if (field.TryGetAttribute(out InjectAttribute injectAttribute))
-                        yield return new FieldTraversalResult(owner, field, fieldPath, injectAttribute);
+                        yield return new FieldTraversalResult
+                        (
+                            owner,
+                            field,
+                            fieldPath,
+                            injectAttribute
+                        );
 
                     if (!field.FieldType.IsNestedSerializable())
                         continue;
@@ -79,7 +87,13 @@ namespace Plugins.Saneject.Editor.Extensions
                             : $"{path}.{method.Name}";
 
                     if (method.TryGetAttribute(out InjectAttribute injectAttribute))
-                        yield return new MethodTraversalResult(owner, method, methodPath, injectAttribute);
+                        yield return new MethodTraversalResult
+                        (
+                            owner,
+                            method,
+                            methodPath,
+                            injectAttribute
+                        );
                 }
             }
 
@@ -110,9 +124,9 @@ namespace Plugins.Saneject.Editor.Extensions
         {
             while (type != null &&
                    type != typeof(object) &&
-                   type != typeof(UnityEngine.Object) &&
+                   type != typeof(Object) &&
                    type != typeof(Component) &&
-                   type != typeof(UnityEngine.MonoBehaviour))
+                   type != typeof(MonoBehaviour))
             {
                 yield return type;
                 type = type.BaseType;

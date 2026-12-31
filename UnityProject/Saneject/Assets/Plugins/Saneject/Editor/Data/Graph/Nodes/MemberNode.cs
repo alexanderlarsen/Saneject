@@ -1,5 +1,4 @@
-﻿using System;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Reflection;
 using Plugins.Saneject.Editor.Extensions;
 using Plugins.Saneject.Editor.Utilities;

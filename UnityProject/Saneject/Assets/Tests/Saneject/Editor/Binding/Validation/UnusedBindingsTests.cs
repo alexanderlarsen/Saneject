@@ -87,7 +87,7 @@ namespace Tests.Saneject.Editor.Binding.Validation
             TestScope scope = scene.Add<TestScope>("Root 1");
 
             // Bind
-            scope.BindComponent<ComponentDependency>().FromRuntimeProxy();
+            scope.BindComponent<ComponentDependency>();
 
             // Inject
             InjectionRunner.Run(scene.Roots, ContextWalkFilter.SceneObjects);

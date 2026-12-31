@@ -15,7 +15,8 @@ namespace Plugins.Saneject.Editor.Utilities
         {
             bool isFoldedOut = EditorPrefs.GetBool(prefsKey, defaultFoldoutState);
 
-            isFoldedOut = EditorGUILayout.BeginFoldoutHeaderGroup(
+            isFoldedOut = EditorGUILayout.BeginFoldoutHeaderGroup
+            (
                 isFoldedOut,
                 new GUIContent(text, tooltip)
             );

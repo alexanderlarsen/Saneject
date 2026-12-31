@@ -1,6 +1,4 @@
 {
     "useContextIsolation": false,
-    "generateScopeNamespaceFromFolder": true,
-    "generateProxyScriptsOnDomainReload": true,
-    "proxyAssetGenerationFolder": "Assets/SanejectGenerated/RuntimeProxies"
+    "generateScopeNamespaceFromFolder": true
 }

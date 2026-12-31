@@ -45,7 +45,7 @@ namespace Plugins.Saneject.Editor.Utilities
                 ? $"namespace {path}"
                 : null;
         }
-        
+
         public static string GetNamespaceFromAssetsRelativePath(string relativePath)
         {
             relativePath = relativePath["Assets/".Length..];

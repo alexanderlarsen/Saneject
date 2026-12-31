@@ -127,7 +127,14 @@ namespace Tests.Saneject.Editor.Editor.Utilities
             ComponentDependency firstDependency = firstScene.Add<ComponentDependency>("Root 1");
 
             // Set up second scene
-            TestScene secondScene = TestScene.Create(roots: 1, width: 1, depth: 1, newSceneMode: NewSceneMode.Additive);
+            TestScene secondScene = TestScene.Create
+            (
+                roots: 1,
+                width: 1,
+                depth: 1,
+                newSceneMode: NewSceneMode.Additive
+            );
+
             secondScene.SaveToDisk();
             TestScope secondScope = secondScene.Add<TestScope>("Root 1");
             SingleConcreteComponentTarget secondTarget = secondScene.Add<SingleConcreteComponentTarget>("Root 1");

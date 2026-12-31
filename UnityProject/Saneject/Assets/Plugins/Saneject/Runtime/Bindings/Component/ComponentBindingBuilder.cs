@@ -1,6 +1,4 @@
 ﻿using System;
-using Plugins.Saneject.Runtime.Bindings.RuntimeProxy;
-using Plugins.Saneject.Runtime.Proxy;
 using Plugins.Saneject.Runtime.Scopes;
 using UnityEngine;
 
@@ -15,35 +13,11 @@ namespace Plugins.Saneject.Runtime.Bindings.Component
     public class ComponentBindingBuilder<TComponent> : BaseComponentBindingBuilder<TComponent> where TComponent : class
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComponentBindingBuilder{TComponent}"/> class.
+        /// Initializes a new instance of the <see cref="ComponentBindingBuilder{TComponent}" /> class.
         /// </summary>
-        /// <param name="binding">The <see cref="ComponentBinding"/> to configure.</param>
+        /// <param name="binding">The <see cref="ComponentBinding" /> to configure.</param>
         public ComponentBindingBuilder(ComponentBinding binding) : base(binding)
         {
-        }
-
-        /// <summary>
-        /// Configures this binding to use a <see cref="RuntimeProxy{TComponent}"/> intermediary.
-        /// </summary>
-        /// <remarks>
-        /// Runtime proxies act as serialized placeholder assets for interface references Unity cannot serialize directly across runtime boundaries.
-        /// During injection, Saneject creates or reuses the required proxy asset. During scope startup, registered components swap that placeholder for the real instance.
-        /// If you do not specify a resolve method after calling this, the default is <see cref="RuntimeProxyResolveMethod.FromGlobalScope"/>.
-        /// </remarks>
-        /// <returns>A <see cref="RuntimeProxyBindingBuilder"/> to configure the runtime proxy resolution strategy.</returns>
-        public RuntimeProxyBindingBuilder FromRuntimeProxy()
-        {
-            binding.LocatorStrategySpecified = true;
-
-            binding.RuntimeProxyConfig = new RuntimeProxyConfig
-            (
-                resolveMethod: RuntimeProxyResolveMethod.FromGlobalScope,
-                instanceMode: RuntimeProxyInstanceMode.Singleton,
-                prefab: null,
-                dontDestroyOnLoad: false
-            );
-
-            return new RuntimeProxyBindingBuilder(binding);
         }
 
         #region QUALIFIER METHODS

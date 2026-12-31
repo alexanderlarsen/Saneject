@@ -1,5 +1,5 @@
-﻿using System.Linq;
-using System;
+﻿using System;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using UnityEditor;
@@ -10,7 +10,7 @@ using UnityEngine;
 namespace Plugins.Saneject.Runtime.Settings
 {
     /// <summary>
-    /// Provides access to user-scoped Saneject settings stored locally in <see cref="EditorPrefs"/>.
+    /// Provides access to user-scoped Saneject settings stored locally in <see cref="EditorPrefs" />.
     /// </summary>
     /// <remarks>
     /// These settings are personal to the current Unity user on the current machine. They can be changed only in Edit Mode and fall back to default values outside the Unity Editor.
@@ -18,7 +18,32 @@ namespace Plugins.Saneject.Runtime.Settings
     public static class UserSettings
     {
         private const string SettingsPrefix = "SanejectSettings_";
- 
+
+        #region Methods
+
+        /// <summary>
+        /// Resets all user settings to their default values.
+        /// </summary>
+        public static void UseDefaultSettings()
+        {
+#if UNITY_EDITOR
+            string[] prefsKeys = typeof(UserSettings)
+                .GetProperties(BindingFlags.Public | BindingFlags.Static)
+                .Where(prop => prop.CanWrite)
+                .Where(prop => !prop.IsDefined(typeof(ObsoleteAttribute), inherit: false))
+                .Select(prop => $"{SettingsPrefix}{prop.Name}")
+                .Where(EditorPrefs.HasKey)
+                .ToArray();
+
+            foreach (string key in prefsKeys)
+                EditorPrefs.DeleteKey(key);
+
+            Debug.Log("Saneject: All user settings were reset to default values.");
+#endif
+        }
+
+        #endregion
+
         #region Ask Before Injection
 
         /// <summary>
@@ -29,7 +54,7 @@ namespace Plugins.Saneject.Runtime.Settings
             get => GetBool(defaultValue: true);
             set => SetBool(value);
         }
-        
+
         /// <summary>
         /// Show a confirmation dialog before injecting a prefab asset.
         /// </summary>
@@ -37,7 +62,7 @@ namespace Plugins.Saneject.Runtime.Settings
         {
             get => GetBool(defaultValue: true);
             set => SetBool(value);
-        } 
+        }
 
         /// <summary>
         /// Show a confirmation dialog before injecting selected scene hierarchies.
@@ -47,7 +72,7 @@ namespace Plugins.Saneject.Runtime.Settings
             get => GetBool(defaultValue: true);
             set => SetBool(value);
         }
-        
+
         /// <summary>
         /// Show a confirmation dialog before batch injecting scenes and prefab assets.
         /// </summary>
@@ -74,28 +99,6 @@ namespace Plugins.Saneject.Runtime.Settings
         /// Shows explanatory Saneject help boxes in inspectors.
         /// </summary>
         public static bool ShowHelpBoxes
-        {
-            get => GetBool(defaultValue: true);
-            set => SetBool(value);
-        }
-
-        #endregion
-
-        #region Play Mode Logging
-
-        /// <summary>
-        /// Logs when a runtime proxy resolves its runtime instance.
-        /// </summary>
-        public static bool LogProxyResolve
-        {
-            get => GetBool(defaultValue: true);
-            set => SetBool(value);
-        }
-
-        /// <summary>
-        /// Logs global registration lifecycle events in <see cref="Scopes.GlobalScope"/> at runtime.
-        /// </summary>
-        public static bool LogGlobalScopeRegistration
         {
             get => GetBool(defaultValue: true);
             set => SetBool(value);
@@ -133,52 +136,21 @@ namespace Plugins.Saneject.Runtime.Settings
             set => SetBool(value);
         }
 
-        /// <summary>
-        /// Retained for compatibility. Always returns false; assigned values are ignored.
-        /// </summary>
-        [Obsolete("Automatic unused proxy logging has been removed. Use *Saneject/Runtime Proxy/Clean Up Unused Scripts And Assets* instead.")]
-        public static bool LogUnusedRuntimeProxiesOnDomainReload
-        {
-            get => false;
-            set { }
-        }
-
-        #endregion
-
-        #region Methods
-
-        /// <summary>
-        /// Resets all user settings to their default values.
-        /// </summary>
-        public static void UseDefaultSettings()
-        {
-#if UNITY_EDITOR
-            string[] prefsKeys = typeof(UserSettings)
-                .GetProperties(BindingFlags.Public | BindingFlags.Static)
-                .Where(prop => prop.CanWrite)
-                .Where(prop => !prop.IsDefined(typeof(ObsoleteAttribute), inherit: false))
-                .Select(prop => $"{SettingsPrefix}{prop.Name}")
-                .Where(EditorPrefs.HasKey)
-                .ToArray();
-
-            foreach (string key in prefsKeys)
-                EditorPrefs.DeleteKey(key);
-
-            Debug.Log("Saneject: All user settings were reset to default values.");
-#endif
-        }
-
         #endregion
 
         #region Shared helpers
 
         private static string GetString(
             string defaultValue,
-            [CallerMemberName] string propertyName = null)
+            [CallerMemberName]
+            string propertyName = null)
         {
 #if UNITY_EDITOR
             string key = $"{SettingsPrefix}{propertyName}";
-            return !EditorPrefs.HasKey(key) ? defaultValue : EditorPrefs.GetString(key);
+
+            return !EditorPrefs.HasKey(key)
+                ? defaultValue
+                : EditorPrefs.GetString(key);
 #else
             return defaultValue;
 #endif
@@ -186,7 +158,8 @@ namespace Plugins.Saneject.Runtime.Settings
 
         private static void SetString(
             string value,
-            [CallerMemberName] string propertyName = null)
+            [CallerMemberName]
+            string propertyName = null)
         {
 #if UNITY_EDITOR
             if (Application.isPlaying)
@@ -202,11 +175,15 @@ namespace Plugins.Saneject.Runtime.Settings
 
         private static bool GetBool(
             bool defaultValue,
-            [CallerMemberName] string propertyName = null)
+            [CallerMemberName]
+            string propertyName = null)
         {
 #if UNITY_EDITOR
             string key = $"{SettingsPrefix}{propertyName}";
-            return !EditorPrefs.HasKey(key) ? defaultValue : EditorPrefs.GetBool(key);
+
+            return !EditorPrefs.HasKey(key)
+                ? defaultValue
+                : EditorPrefs.GetBool(key);
 #else
             return defaultValue;
 #endif
@@ -214,7 +191,8 @@ namespace Plugins.Saneject.Runtime.Settings
 
         private static void SetBool(
             bool value,
-            [CallerMemberName] string propertyName = null)
+            [CallerMemberName]
+            string propertyName = null)
         {
 #if UNITY_EDITOR
             if (Application.isPlaying)

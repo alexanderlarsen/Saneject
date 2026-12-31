@@ -273,12 +273,6 @@ namespace Plugins.Saneject.Editor.Core
                     context,
                     progressTracker
                 );
-
-                ProxySwapTargetCollector.CollectSwapTargets
-                (
-                    context,
-                    progressTracker
-                );
             }
 
             InjectionResults results = context.GetResults();

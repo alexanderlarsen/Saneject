@@ -58,11 +58,14 @@ namespace DevTools.Editor.VersionTool
                 return;
 
             string defaultDirectory = Directory.GetParent(Application.dataPath)?.FullName ?? Application.dataPath;
-            string packagePath = EditorUtility.SaveFilePanel(
+
+            string packagePath = EditorUtility.SaveFilePanel
+            (
                 "Export Unity Package",
                 defaultDirectory,
                 $"Saneject-{releaseVersion}.unitypackage",
-                "unitypackage");
+                "unitypackage"
+            );
 
             if (string.IsNullOrWhiteSpace(packagePath))
                 return;

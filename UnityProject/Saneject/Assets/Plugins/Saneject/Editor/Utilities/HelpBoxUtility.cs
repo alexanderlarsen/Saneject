@@ -16,14 +16,14 @@ namespace Plugins.Saneject.Editor.Utilities
                 return;
 
             message += "\n\n💡 These help boxes can be disabled at: 'Saneject/Settings/User Settings/Show Help Boxes'";
-            
+
             EditorGUILayout.HelpBox
             (
                 message,
                 messageType,
                 wide
             );
-            
+
             EditorGUILayout.Space(4);
         }
     }

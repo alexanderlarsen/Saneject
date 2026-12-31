@@ -22,10 +22,13 @@ namespace Tests.Saneject.Editor.Binding.Filtering.ComponentFiltering
             // Bind
             scope.BindComponent<IDependency>()
                 .FromAnywhere()
-                .WhereGameObject(gameObject =>
-                    gameObject.transform.parent &&
-                    gameObject.transform.parent.name == "Child 1" &&
-                    gameObject.name == "Child 2");
+                .WhereGameObject
+                (
+                    gameObject =>
+                        gameObject.transform.parent &&
+                        gameObject.transform.parent.name == "Child 1" &&
+                        gameObject.name == "Child 2"
+                );
 
             // Inject
             InjectionRunner.Run(scene.Roots, ContextWalkFilter.SceneObjects);

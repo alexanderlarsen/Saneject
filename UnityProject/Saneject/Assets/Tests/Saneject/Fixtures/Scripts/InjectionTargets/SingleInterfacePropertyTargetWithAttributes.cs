@@ -6,8 +6,7 @@ namespace Tests.Saneject.Fixtures.Scripts.InjectionTargets
 {
     public partial class SingleInterfacePropertyTargetWithAttributes : MonoBehaviour
     {
-        [field: Inject, SerializeInterface]
-        [field: Header("Property Header"), Tooltip("Property Tooltip")]
+        [field: Inject, SerializeInterface, Header("Property Header"), Tooltip("Property Tooltip")]
         public IDependency Dependency { get; private set; }
     }
 }

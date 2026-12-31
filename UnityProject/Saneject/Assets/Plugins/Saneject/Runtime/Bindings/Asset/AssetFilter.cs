@@ -10,7 +10,7 @@ namespace Plugins.Saneject.Runtime.Bindings.Asset
     public class AssetFilter : DependencyFilter
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="AssetFilter"/> class.
+        /// Initializes a new instance of the <see cref="AssetFilter" /> class.
         /// </summary>
         /// <param name="filterType">The type of the filter.</param>
         /// <param name="filter">The delegate used to filter the asset.</param>

@@ -14,10 +14,10 @@ namespace Plugins.Saneject.Editor.Inspectors.Models
     public sealed class ComponentModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComponentModel"/> class.
+        /// Initializes a new instance of the <see cref="ComponentModel" /> class.
         /// </summary>
         /// <param name="target">The target object being inspected. Used for type reflection.</param>
-        /// <param name="serializedObject">The <see cref="SerializedObject"/> representing the target for property access.</param>
+        /// <param name="serializedObject">The <see cref="SerializedObject" /> representing the target for property access.</param>
         public ComponentModel(
             Object target,
             SerializedObject serializedObject)

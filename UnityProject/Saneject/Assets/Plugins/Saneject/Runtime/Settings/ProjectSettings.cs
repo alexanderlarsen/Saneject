@@ -26,7 +26,13 @@ namespace Plugins.Saneject.Runtime.Settings
         public static bool UseContextIsolation
         {
             get => Get(model => model.useContextIsolation);
-            set => Set((model, newValue) => model.useContextIsolation = newValue, value);
+            set => Set
+            (
+                (
+                    model,
+                    newValue) => model.useContextIsolation = newValue,
+                value
+            );
         }
 
         #endregion
@@ -40,30 +46,13 @@ namespace Plugins.Saneject.Runtime.Settings
         public static bool GenerateScopeNamespaceFromFolder
         {
             get => Get(model => model.generateScopeNamespaceFromFolder);
-            set => Set((model, newValue) => model.generateScopeNamespaceFromFolder = newValue, value);
-        }
-
-        #endregion
-
-        #region Proxy Generation
-
-        /// <summary>
-        /// When enabled, all proxy scripts are generated from declared bindings on domain reload.
-        /// When disabled, they must be generated manually from the Saneject menu.
-        /// </summary>
-        public static bool GenerateProxyScriptsOnDomainReload
-        {
-            get => Get(model => model.generateProxyScriptsOnDomainReload);
-            set => Set((model, newValue) => model.generateProxyScriptsOnDomainReload = newValue, value);
-        }
-
-        /// <summary>
-        /// Target folder for auto-generated runtime proxy scripts and assets.
-        /// </summary>
-        public static string ProxyAssetGenerationFolder
-        {
-            get => Get(model => model.proxyAssetGenerationFolder);
-            set => Set((model, newValue) => model.proxyAssetGenerationFolder = newValue, value);
+            set => Set
+            (
+                (
+                    model,
+                    newValue) => model.generateScopeNamespaceFromFolder = newValue,
+                value
+            );
         }
 
         #endregion
@@ -87,7 +76,8 @@ namespace Plugins.Saneject.Runtime.Settings
 
         private static T Get<T>(
             Func<ProjectSettingsModel, T> selector,
-            [CallerMemberName] string propertyName = null)
+            [CallerMemberName]
+            string propertyName = null)
         {
 #if UNITY_EDITOR
             if (propertyName == null)
@@ -99,8 +89,10 @@ namespace Plugins.Saneject.Runtime.Settings
             }
             catch (Exception e)
             {
-                Debug.LogWarning(
-                    $"Saneject: Failed to read project setting '{propertyName}'. Using default. ({e.Message})");
+                Debug.LogWarning
+                (
+                    $"Saneject: Failed to read project setting '{propertyName}'. Using default. ({e.Message})"
+                );
 
                 return selector(new ProjectSettingsModel());
             }
@@ -112,7 +104,8 @@ namespace Plugins.Saneject.Runtime.Settings
         private static void Set<T>(
             Action<ProjectSettingsModel, T> setter,
             T value,
-            [CallerMemberName] string propertyName = null)
+            [CallerMemberName]
+            string propertyName = null)
         {
 #if UNITY_EDITOR
             if (Application.isPlaying)
@@ -168,8 +161,6 @@ namespace Plugins.Saneject.Runtime.Settings
         {
             public bool useContextIsolation;
             public bool generateScopeNamespaceFromFolder = true;
-            public bool generateProxyScriptsOnDomainReload = true;
-            public string proxyAssetGenerationFolder = "Assets/SanejectGenerated/RuntimeProxies";
         }
 
         #endregion

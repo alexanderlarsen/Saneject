@@ -50,7 +50,13 @@ namespace Plugins.Saneject.Editor.Inspectors
 
             using (new EditorGUI.DisabledScope(true))
             {
-                EditorGUILayout.ObjectField("Script", MonoScript.FromMonoBehaviour(mono), typeof(MonoScript), false);
+                EditorGUILayout.ObjectField
+                (
+                    "Script",
+                    MonoScript.FromMonoBehaviour(mono),
+                    typeof(MonoScript),
+                    false
+                );
             }
         }
 
@@ -137,8 +143,7 @@ namespace Plugins.Saneject.Editor.Inspectors
             if (value == null)
                 return;
 
-            if (value is GameObject gameObject
-                && gameObject.TryGetComponent(expectedType, out Component component))
+            if (value is GameObject gameObject && gameObject.TryGetComponent(expectedType, out Component component))
                 value = component;
 
             if (value != null && !expectedType.IsAssignableFrom(value.GetType()))
@@ -173,17 +178,20 @@ namespace Plugins.Saneject.Editor.Inspectors
                 type = type.BaseType;
             }
 
-            foreach (FieldInfo field in chain.Select(t => t
-                         .GetFields(flags)
-                         .Where(f => f.Name != "m_Script")
-                         .Where(f => !f.IsDefined(typeof(NonSerializedAttribute), false))
-                         .Where(f => !f.IsDefined(typeof(HideInInspector), false))
-                         .Where(f => f.IsPublic || f.IsDefined(typeof(SerializeField), false) || f.IsSerializeInterface())).SelectMany(validFields => validFields))
+            foreach (FieldInfo field in chain.Select
+                     (
+                         t => t
+                             .GetFields(flags)
+                             .Where(f => f.Name != "m_Script")
+                             .Where(f => !f.IsDefined(typeof(NonSerializedAttribute), false))
+                             .Where(f => !f.IsDefined(typeof(HideInInspector), false))
+                             .Where(f => f.IsPublic || f.IsDefined(typeof(SerializeField), false) || f.IsSerializeInterface())
+                     ).SelectMany(validFields => validFields))
                 yield return field;
         }
 
         /// <summary>
-        /// Returns true if the field is marked with <see cref="ReadOnlyAttribute"/>.
+        /// Returns true if the field is marked with <see cref="ReadOnlyAttribute" />.
         /// </summary>
         public static bool HasReadOnlyAttribute(this FieldInfo field)
         {
@@ -191,7 +199,7 @@ namespace Plugins.Saneject.Editor.Inspectors
         }
 
         /// <summary>
-        /// Returns true if the field is marked with <see cref="InjectAttribute"/>.
+        /// Returns true if the field is marked with <see cref="InjectAttribute" />.
         /// </summary>
         public static bool HasInjectAttribute(this FieldInfo field)
         {
@@ -199,7 +207,7 @@ namespace Plugins.Saneject.Editor.Inspectors
         }
 
         /// <summary>
-        /// Returns true if the field is marked with <see cref="SerializeInterfaceAttribute"/>.
+        /// Returns true if the field is marked with <see cref="SerializeInterfaceAttribute" />.
         /// </summary>
         public static bool IsSerializeInterface(this FieldInfo field)
         {
