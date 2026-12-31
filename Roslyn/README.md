@@ -41,7 +41,7 @@ After a successful build, the DLLs are built to flat these folders at the repo r
 Copy the desired DLLs into the Unity plugin folder:
 
 ```
-UnityProject/Saneject/Assets/Plugins/Saneject/RoslynLibs/
+UnityProject/Saneject/Assets/Plugins/Saneject/Roslyn/
 ```
 
 Unity will reimport the DLLs automatically the next time it gains focus.
@@ -50,7 +50,7 @@ Unity will reimport the DLLs automatically the next time it gains focus.
 
 1. Ensure all Roslyn DLLs are located in:
    ```
-   Assets/Plugins/Saneject/RoslynLibs/
+   Assets/Plugins/Saneject/Roslyn/
    ```
 
 2. For each DLL in Unity:
